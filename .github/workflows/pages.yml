@@ -1,0 +1,169 @@
+# Pipeline B: quattro job.
+#
+#   controlli-sorgente ──────────────┐
+#                                    ├──> deploy
+#   build ──> qualita ───────────────┘
+#
+# "controlli-sorgente" e "build" partono insieme (sono indipendenti).
+# "qualita" aspetta "build", perché controlla il sito già costruito.
+# "deploy" parte solo se "controlli-sorgente" e "qualita" sono andati bene.
+# Se un passo qualsiasi fallisce, il suo job si ferma e il deploy non parte.
+
+name: Pubblica il sito
+
+on:
+  push:
+    branches: [main]      # parte a ogni push sul ramo principale
+  workflow_dispatch:      # e a mano dal pulsante "Run workflow"
+
+# Permessi minimi: tutti i job possono solo leggere il codice.
+# Il permesso di pubblicare su Pages lo riceve solo il job "deploy" (più sotto).
+permissions:
+  contents: read
+
+# Una sola pubblicazione alla volta.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  # Job 1: controlli sul codice sorgente, prima di costruire qualsiasi cosa.
+  controlli-sorgente:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scarica il codice
+        uses: actions/checkout@v4
+
+      # Node 24: gli strumenti lanciati con npx chiedono una versione recente di Node.
+      - name: Prepara Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # Controllo 1: nessun segnaposto rimasto nel testo.
+      # grep esce con 0 se trova qualcosa: qui trovare qualcosa è l'errore, quindi esco con 1.
+      # -w cerca la parola intera (così "metodo" non conta come "todo"), -i ignora maiuscole.
+      # Controlla l'HTML e il nostro JavaScript leggibile (src). La cartella site/js è esclusa:
+      # contiene il file compresso con dentro Three.js, che non abbiamo scritto noi.
+      - name: 1 Nessun segnaposto
+        run: |
+          if grep -rniwE "lorem ipsum|todo" site src --include=*.html --include=*.js --exclude-dir=js; then
+            echo "Trovato un segnaposto nell'HTML: toglilo prima di pubblicare."
+            exit 1
+          fi
+
+      # Controllo 3: l'HTML è scritto bene (tag chiusi, attributi giusti, alt sulle immagini...).
+      - name: 3 Validazione HTML
+        run: npx --yes html-validate@11.28.0 site/index.html
+
+      # Controllo 4: i link della pagina rispondono. La configurazione sta in lychee.toml.
+      - name: 4 Link rotti
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --config lychee.toml site/index.html
+          fail: true
+
+      # Controllo 5: nessuna immagine sopra i 500 KB (find conta in blocchi da 1024 byte).
+      - name: 5 Peso delle immagini
+        run: |
+          grandi=$(find site -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.webp" \) -size +500k)
+          if [ -n "$grandi" ]; then
+            echo "Immagini sopra i 500 KB:"
+            echo "$grandi"
+            exit 1
+          fi
+
+  # Job 2: costruisce il sito in dist/ (data, commit, minificazione).
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scarica il codice
+        uses: actions/checkout@v4
+
+      - name: Prepara Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # Controllo 2: data e commit nel piè di pagina.
+      # sed sostituisce i due segnaposto. Poi controllo che non ne sia rimasto nessuno.
+      - name: 2 Data e commit nel footer
+        run: |
+          sed -i "s/__DATA__/$(TZ=Europe/Rome date +%d-%m-%Y)/g; s/__COMMIT__/${GITHUB_SHA::7}/g" site/index.html
+          if grep -qE "__DATA__|__COMMIT__" site/index.html; then
+            echo "I segnaposto del footer non sono stati sostituiti."
+            exit 1
+          fi
+
+      # Controllo 6: minificazione. Copio il sito in dist/ e riscrivo l'HTML più compatto.
+      # test -s esce con errore se il file non esiste o è vuoto.
+      - name: 6 Minificazione
+        run: |
+          cp -r site dist
+          npx --yes html-minifier-terser@7.2.0 --collapse-whitespace --remove-comments --minify-css true --input-dir site --output-dir dist --file-ext html
+          test -s dist/index.html
+
+      # Ogni job gira su un computer nuovo: per passare dist/ ai job dopo lo salvo come artefatto.
+      - name: Salva il sito costruito
+        uses: actions/upload-artifact@v4
+        with:
+          name: sito
+          path: dist
+          if-no-files-found: error
+
+  # Job 3: controlli di qualità sul sito già costruito. Aspetta "build".
+  qualita:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scarica il codice
+        uses: actions/checkout@v4     # servono i file di configurazione dei controlli
+
+      - name: Prepara Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Scarica il sito costruito
+        uses: actions/download-artifact@v4
+        with:
+          name: sito
+          path: dist
+
+      # Controllo 7: accessibilità sul sito minificato (WCAG 2 livello AA).
+      # PUPPETEER_SKIP_DOWNLOAD evita di scaricare un altro browser: usiamo Chrome del runner.
+      - name: 7 Accessibilità
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: "true"
+        run: npx --yes pa11y-ci@5.0.0 --config .pa11yci.json "file://$PWD/dist/index.html"
+
+      # Controllo 8: punteggi Lighthouse sul sito minificato. Le soglie stanno in lighthouserc.json.
+      - name: 8 Lighthouse
+        run: npx --yes @lhci/cli@0.17.0 autorun --config=lighthouserc.json
+
+  # Job 4: pubblica. Parte solo se i controlli sul sorgente e sulla qualità sono passati.
+  deploy:
+    needs: [controlli-sorgente, qualita]
+    runs-on: ubuntu-latest
+    # Solo questo job può pubblicare: scrivere su Pages e farsi riconoscere da GitHub (id-token).
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Scarica il sito costruito
+        uses: actions/download-artifact@v4
+        with:
+          name: sito
+          path: dist
+
+      - name: Prepara il pacchetto per Pages
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+      - name: Pubblica su GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

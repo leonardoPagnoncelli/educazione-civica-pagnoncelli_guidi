@@ -1,0 +1,621 @@
+/* Stile del sito sull'identità digitale.
+   Il sito è pensato per lo schermo del computer (scelta di Marco). Le regole di base
+   tengono la pagina leggibile anche su uno schermo stretto; la composizione vera,
+   a più colonne, sta nelle media query per gli schermi larghi (da 60rem, 960 px).
+   Nessun font esterno e nessun JavaScript: anche il 3D e le animazioni sono solo CSS.
+   Il testo sta sempre su un colore pieno, così il contrasto si può misurare (controllo 7). */
+
+:root {
+  --notte: #0e1424;        /* sfondo scuro: apertura, riquadro Attenzione, piè di pagina */
+  --notte-2: #182139;      /* riquadri sullo sfondo scuro */
+  --carta: #f6f4ef;        /* sfondo chiaro, color carta */
+  --foglio: #ffffff;       /* sfondo dei riquadri chiari */
+  --inchiostro: #0e1424;   /* testo principale */
+  --tenue: #4b5468;        /* testo secondario su fondo chiaro */
+  --chiaro: #f4f1ea;       /* testo su fondo scuro */
+  --chiaro-tenue: #aeb6ca; /* testo secondario su fondo scuro */
+  --blu: #2448e0;          /* link, SPID e fascia finale */
+  --azzurro: #a3b8ff;      /* link su fondo scuro */
+  --giallo: #ffd43b;       /* evidenziatore */
+  --pro: #08703f;          /* verde dei vantaggi */
+  --pro-fondo: #e3f3ea;
+  --contro: #a3470a;       /* ambra dei dubbi */
+  --contro-fondo: #fcefe3;
+  --corallo: #ff6b5e;      /* icona di pericolo */
+  --linea: #dcd8ce;        /* bordi sottili */
+  --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  --raggio: 1.25rem;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--carta);
+  color: var(--inchiostro);
+  font-family: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+/* Colonna: tutto parte dallo stesso bordo sinistro.
+   I paragrafi restano larghi al massimo 44rem, così le righe non diventano troppo lunghe. */
+.colonna {
+  width: min(100% - 4rem, 76rem);
+  margin-inline: auto;
+}
+.colonna > p, .colonna > ol { max-width: 44rem; }
+
+h1, h2, h3 { line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 0.75rem; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 9vw, 4.75rem); font-weight: 800; }
+h2 { font-size: clamp(2rem, 6vw, 3.25rem); font-weight: 800; }
+h3 { font-size: 1.25rem; font-weight: 750; letter-spacing: -0.015em; line-height: 1.2; }
+
+p { margin: 0 0 1rem; }
+.grande { font-size: clamp(1.15rem, 2.6vw, 1.35rem); line-height: 1.5; }
+
+a { color: var(--blu); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--blu); outline-offset: 3px; border-radius: 0.2rem; }
+
+/* Etichetta sopra i titoli, in carattere monospaziato come un modulo */
+.sopratitolo {
+  font: 600 0.8rem/1.2 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--tenue);
+  margin-bottom: 1rem;
+}
+
+/* Fonti e note: testo più piccolo ma ancora leggibile */
+.fonte, .nota { font-size: 0.9rem; color: var(--tenue); }
+.fonte a, .nota a { color: var(--blu); }
+
+/* Icone disegnate in SVG dentro la pagina: nessun file in più da scaricare */
+.icona { width: 1.5rem; height: 1.5rem; flex: none; }
+
+/* Link per saltare al contenuto, visibile solo con la tastiera */
+.salta {
+  position: absolute;
+  left: 0.75rem;
+  top: -4rem;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--giallo);
+  color: var(--inchiostro);
+  font-weight: 700;
+}
+.salta:focus { top: 0.75rem; }
+
+/* ---------- Apertura: fondo scuro a quadretti, come la carta di un modulo ---------- */
+.apertura {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 4rem;
+  background-color: var(--notte);
+  background-image:
+    radial-gradient(48rem 28rem at 88% 8%, rgb(47 91 255 / 0.38), transparent 62%),
+    radial-gradient(36rem 22rem at -5% 105%, rgb(0 163 108 / 0.2), transparent 60%),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.045) 0 1px, transparent 1px 3.5rem),
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.045) 0 1px, transparent 1px 3.5rem);
+  color: var(--chiaro);
+}
+/* Il canvas della scena 3D copre tutta l'apertura, dietro ai testi.
+   Compare con una dissolvenza quando la scena è pronta (classe "pronta", messa dal JavaScript).
+   Non riceve il mouse: si può sempre selezionare il testo e cliccare i link. */
+.scena-3d {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.2s ease;
+}
+.scena-3d.pronta { opacity: 1; }
+.apertura > .colonna { position: relative; z-index: 1; }
+@media (max-width: 59.99rem) {
+  .scena-3d { display: none; }
+}
+
+.apertura :focus-visible, .chiusura :focus-visible, .attenzione :focus-visible, .piede :focus-visible {
+  outline-color: var(--giallo);
+}
+.apertura .sopratitolo { color: var(--azzurro); }
+
+/* Barra in alto: nome del sito e collegamenti alle sezioni */
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 1.25rem 0;
+}
+.marchio {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+/* Una piccola tessera disegnata con il CSS, accanto al nome */
+.marchio::before {
+  content: "";
+  width: 1.7rem;
+  height: 1.1rem;
+  border-radius: 0.25rem;
+  border: 2px solid var(--azzurro);
+  background: linear-gradient(90deg, var(--giallo) 0 30%, transparent 30%);
+  background-size: 100% 40%;
+  background-repeat: no-repeat;
+  background-position: 0 50%;
+}
+.barra ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.barra a {
+  display: inline-block;
+  padding: 0.55rem 0.95rem;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 999px;
+  color: var(--chiaro);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.barra a:hover { background-color: var(--notte-2); border-color: var(--azzurro); }
+
+.apertura-griglia {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+  padding-top: 2.5rem;
+}
+.apertura h1 { max-width: 14ch; }
+.apertura .grande { max-width: 34rem; color: var(--chiaro); }
+
+/* "1998" evidenziato come con un pennarello */
+mark {
+  padding: 0 0.12em;
+  border-radius: 0.15em;
+  background: var(--giallo);
+  color: var(--inchiostro);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* La tesi del sito, con una barra gialla a sinistra */
+.tesi {
+  max-width: 34rem;
+  padding-left: 1rem;
+  border-left: 4px solid var(--giallo);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.nota {
+  max-width: 36rem;
+  margin: 2rem 0 0;
+  padding: 1rem 1.2rem;
+  border: 1px solid #2b3654;
+  border-radius: 0.9rem;
+  background-color: var(--notte-2);
+  color: var(--chiaro-tenue);
+}
+.nota a { color: var(--azzurro); }
+
+/* Il telefono: l'immagine dentro una cornice, inclinata in 3D */
+.telefono {
+  position: relative;
+  justify-self: center;
+  width: min(76vw, 19.5rem);
+  perspective: 1200px;
+}
+.telefono img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0.65rem solid #05070d;
+  border-radius: 2.4rem;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.1),
+    0 2.5rem 5rem rgb(0 0 0 / 0.55),
+    0 0 7rem rgb(47 91 255 / 0.4);
+  transform: rotateY(-16deg) rotateX(6deg) rotateZ(2deg);
+  animation: fluttua 7s ease-in-out infinite;
+}
+@keyframes fluttua {
+  0%, 100% { transform: rotateY(-16deg) rotateX(6deg) rotateZ(2deg) translateY(0); }
+  50% { transform: rotateY(-10deg) rotateX(4deg) rotateZ(1deg) translateY(-0.8rem); }
+}
+
+/* Adesivo ironico appoggiato sul telefono */
+.adesivo {
+  position: absolute;
+  left: -1rem;
+  bottom: 23%;
+  margin: 0;
+  padding: 0.55rem 0.8rem;
+  border-radius: 0.5rem;
+  background: var(--giallo);
+  color: var(--inchiostro);
+  font: 700 0.8rem/1 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  box-shadow: 0 0.8rem 1.6rem rgb(0 0 0 / 0.35);
+  transform: rotate(-7deg);
+}
+
+@media (min-width: 60rem) {
+  .apertura { padding-bottom: 7rem; }
+  .apertura-griglia {
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 5rem;
+    padding-top: 4.5rem;
+  }
+  .telefono { width: 22rem; }
+}
+
+/* ---------- Sezioni ---------- */
+.sezione { padding: 4.5rem 0; }
+.sezione h3 { margin-top: 0; }
+.come { background: var(--foglio); }
+@media (min-width: 60rem) {
+  .sezione { padding: 6.5rem 0; }
+}
+
+/* Carte d'identità: proporzioni 85,6 x 54 mm, inclinate in 3D.
+   Passandoci sopra con il mouse si raddrizzano. */
+.carte {
+  display: grid;
+  gap: 1.5rem;
+  margin: 2.5rem 0;
+  perspective: 1400px;
+}
+.carta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 1.586;
+  overflow: hidden;
+  padding: 1.1rem 1.3rem;
+  border-radius: 1.1rem;
+  box-shadow: 0 1.4rem 2.8rem rgb(14 20 36 / 0.2);
+  transform: rotateX(8deg) rotateY(-10deg);
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.6s;
+}
+.carta:hover {
+  transform: rotateX(0) rotateY(0) translateY(-0.3rem);
+  box-shadow: 0 2rem 3.5rem rgb(14 20 36 / 0.26);
+}
+.carta-testa {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: auto;
+}
+.carta-tipo {
+  font: 600 0.72rem/1 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.carta h3 { margin: 0.6rem 0 0.3rem; font-size: 2rem; letter-spacing: -0.04em; }
+.carta p { margin: 0; font-size: 0.95rem; line-height: 1.45; }
+
+/* Riflesso che scorre sulla carta, come su una tessera plastificata */
+.carta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: riflesso 7s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes riflesso {
+  0%, 60% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+/* SPID: tratteggiato e scuro, perché non esiste in forma fisica */
+.carta-spid {
+  border: 2px dashed var(--azzurro);
+  background-color: var(--notte);
+  background-image: radial-gradient(22rem 14rem at 100% 0%, rgb(47 91 255 / 0.45), transparent 70%);
+  color: var(--chiaro);
+}
+.carta-spid .icona, .carta-spid .carta-tipo { color: var(--azzurro); }
+.carta-spid::after { animation-delay: 1.2s; }
+
+/* CIE: piena, con il chip e una trama di linee sottili come sui documenti */
+.carta-cie {
+  border: 1px solid #b9d3cf;
+  background-color: #e2f1ee;
+  background-image:
+    repeating-radial-gradient(circle at 110% -10%, rgb(36 72 224 / 0.07) 0 1px, transparent 1px 8px),
+    linear-gradient(135deg, #e6f2fb, #e2f1ee 55%, #f4f0e3);
+  color: var(--inchiostro);
+}
+.carta-cie .carta-tipo { color: #1d4f49; }
+.chip {
+  position: relative;
+  width: 2.7rem;
+  height: 2rem;
+  border-radius: 0.4rem;
+  background: linear-gradient(135deg, #ecd383, #b8963c);
+  box-shadow: inset 0 0 0 1px rgb(90 70 20 / 0.55);
+}
+.chip::before {
+  content: "";
+  position: absolute;
+  inset: 32% 0;
+  border-top: 1px solid rgb(90 70 20 / 0.55);
+  border-bottom: 1px solid rgb(90 70 20 / 0.55);
+}
+.chip::after {
+  content: "";
+  position: absolute;
+  inset: 0 40%;
+  border-left: 1px solid rgb(90 70 20 / 0.55);
+  border-right: 1px solid rgb(90 70 20 / 0.55);
+}
+
+@media (min-width: 40rem) and (max-width: 59.99rem) {
+  .carte { grid-template-columns: 1fr 1fr; }
+  .carta-cie { transform: rotateX(8deg) rotateY(10deg); }
+}
+
+/* Sul computer: testo a sinistra, le due carte a destra, sfalsate e girate
+   una verso l'altra come se fluttuassero davanti allo schermo. */
+@media (min-width: 60rem) {
+  /* Sei righe: la prima e l'ultima prendono lo spazio in più, così il testo
+     a sinistra resta compatto e centrato rispetto alle carte. */
+  .cosa-sono .colonna {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr repeat(4, auto) 1fr;
+    column-gap: 5rem;
+    align-items: start;
+  }
+  .cosa-sono .colonna > * { grid-column: 1; }
+  .cosa-sono .sopratitolo { grid-row: 2; }
+  .cosa-sono h2 { grid-row: 3; }
+  .cosa-sono .grande { grid-row: 4; }
+  .cosa-sono .chiave { grid-row: 5; }
+  .cosa-sono .carte {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: center;
+    margin: 0;
+  }
+  .carta { width: min(26rem, 100%); }
+  .carta-spid { justify-self: start; transform: rotateX(6deg) rotateY(16deg); }
+  .carta-cie { justify-self: end; transform: rotateX(6deg) rotateY(-16deg); }
+}
+
+/* La chiave: un paragrafo messo in evidenza */
+.chiave {
+  padding: 1.2rem 1.4rem;
+  border-radius: var(--raggio);
+  background: var(--foglio);
+  border: 1px solid var(--linea);
+  font-size: 1.1rem;
+}
+.chiave .fonte { display: block; margin-top: 0.4rem; }
+
+/* ---------- Passi: una linea del tempo numerata ---------- */
+.passi {
+  margin: 2.5rem 0 1rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: passo;
+}
+.passi li {
+  position: relative;
+  min-height: 3rem;
+  padding: 0.35rem 0 1.6rem 3.75rem;
+  counter-increment: passo;
+}
+.passi li::before {
+  content: counter(passo, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: var(--inchiostro);
+  color: var(--chiaro);
+  font: 700 0.85rem/1 var(--mono);
+}
+/* La linea che unisce i numeri */
+.passi li::after {
+  content: "";
+  position: absolute;
+  left: calc(1.3rem - 1px);
+  top: 2.9rem;
+  bottom: 0.3rem;
+  width: 2px;
+  background: var(--linea);
+}
+.passi li:last-child { padding-bottom: 0.5rem; }
+.passi li:last-child::after { display: none; }
+.passi li:last-child::before { background: var(--pro); }
+
+/* Due riquadri affiancati: cosa ci fai oggi e quanto costa */
+.riquadri {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+.riquadro {
+  padding: 1.5rem 1.5rem 0.5rem;
+  border-radius: var(--raggio);
+  background: var(--carta);
+}
+@media (min-width: 48rem) and (max-width: 59.99rem) {
+  .riquadri { grid-template-columns: 1fr 1fr; }
+}
+
+/* Sul computer: i passaggi a sinistra, i due riquadri a destra.
+   I riquadri restano fermi (sticky) mentre si scorrono i passaggi. */
+@media (min-width: 60rem) {
+  .come .colonna {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    column-gap: 5rem;
+    align-items: start;
+  }
+  .come .colonna > * { grid-column: 1; }
+  .come .riquadri {
+    position: sticky;
+    top: 2rem;
+    grid-column: 2;
+    grid-row: 2 / span 4;
+    margin-top: 0;
+  }
+  .come .attenzione { grid-column: 1 / -1; margin-top: 3rem; }
+  .attenzione ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+    padding-left: 1.2rem;
+  }
+}
+
+/* Riquadro Attenzione: scuro, con l'icona di pericolo */
+.attenzione {
+  margin-top: 1rem;
+  padding: 1.5rem;
+  border-radius: var(--raggio);
+  background-color: var(--notte);
+  color: var(--chiaro);
+}
+.attenzione h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+.attenzione h3 .icona { color: var(--corallo); }
+.attenzione ul { margin: 0; padding-left: 1.2rem; }
+.attenzione li { margin-bottom: 0.8rem; }
+.attenzione li::marker { color: var(--corallo); }
+.attenzione .fonte { display: block; color: var(--chiaro-tenue); }
+.attenzione a { color: var(--azzurro); }
+
+/* ---------- Pro e contro: una coppia per riga, con "vs" in mezzo ---------- */
+.coppia {
+  display: grid;
+  margin-bottom: 1.5rem;
+}
+.lato {
+  padding: 1.4rem 1.5rem 0.6rem;
+  border-top: 6px solid var(--linea);
+  border-radius: var(--raggio);
+  background: var(--foglio);
+  box-shadow: 0 1px 0 var(--linea), 0 1rem 2.4rem rgb(14 20 36 / 0.06);
+}
+.pro { border-top-color: var(--pro); }
+.contro { border-top-color: var(--contro); }
+.etichetta {
+  display: inline-block;
+  margin-bottom: 0.9rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: 999px;
+  font: 700 0.78rem/1 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.pro .etichetta { background: var(--pro-fondo); color: var(--pro); }
+.contro .etichetta { background: var(--contro-fondo); color: var(--contro); }
+
+.vs {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  margin: -0.9rem 0;
+  border: 1px solid var(--linea);
+  border-radius: 50%;
+  background: var(--carta);
+  color: var(--tenue);
+  font: 700 0.8rem/1 var(--mono);
+  text-transform: uppercase;
+}
+
+@media (min-width: 48rem) {
+  .coppia { grid-template-columns: 1fr auto 1fr; align-items: stretch; }
+  .vs { align-self: center; margin: 0 -1.4rem; }
+}
+
+/* ---------- Chiusura: una fascia blu con l'azione finale ---------- */
+.chiusura {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--blu);
+  color: #ffffff;
+}
+.chiusura h2 { max-width: 18ch; font-size: clamp(2.1rem, 6.5vw, 3.75rem); margin-bottom: 1.25rem; }
+.chiusura p { max-width: 38rem; font-size: 1.15rem; }
+.chiusura .sopratitolo { color: #e3e9ff; font-size: 0.8rem; }
+/* Sul computer: il titolo a sinistra, il testo a destra, allineati in basso */
+@media (min-width: 60rem) {
+  .chiusura .colonna {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    column-gap: 5rem;
+    align-items: end;
+  }
+  .chiusura .sopratitolo { grid-column: 1 / -1; }
+  .chiusura h2 { margin-bottom: 0; }
+  .chiusura .colonna > p:last-child { margin-bottom: 0.4rem; }
+}
+/* Il cerchio grande, solo decorativo */
+.chiusura::after {
+  content: "";
+  position: absolute;
+  right: -4rem;
+  bottom: -5rem;
+  width: 20rem;
+  height: 20rem;
+  border: 2.5rem solid rgb(255 255 255 / 0.08);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* ---------- Piè di pagina ---------- */
+.piede {
+  padding: 2.5rem 0 3rem;
+  background-color: var(--notte);
+  color: var(--chiaro-tenue);
+  font-size: 0.9rem;
+}
+.piede p { margin-bottom: 0.4rem; }
+
+/* Chi ha chiesto al sistema meno movimento non vede animazioni né inclinazioni */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .telefono img, .carta, .carta-cie { transform: none; }
+}
