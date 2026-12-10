@@ -34,15 +34,15 @@ Progetto di Educazione Civica e TPSIT. Il sito spiega SPID e CIE a chi usa i soc
 
 La pagina è `site/index.html`, lo stile è `site/style.css`, l'immagine è `site/img/schermata-iscrizione.png`. La scena 3D sta in `site/js/` (file compressi) e il suo codice leggibile, con i commenti in italiano, in `src/scena-3d/`.
 
-1. **Apertura:** "Hai 15 anni. Scrivi 1998 e, per un social, sei un adulto. Nessun documento. Nessun controllo." Fondo scuro a quadretti, come la carta di un modulo, "1998" evidenziato in giallo, il telefono con la schermata d'iscrizione inclinato in 3D e un adesivo ironico "Età non verificata". Dietro il telefono fluttua la CIE in 3D.
+1. **Apertura:** "Hai 15 anni. Scrivi 1998 e, per un social, sei un adulto. Nessun documento. Nessun controllo." Fondo scuro a quadretti, come la carta di un modulo, "1998" scritto in giallo, il telefono con la schermata d'iscrizione inclinato in 3D e un adesivo ironico "Età non verificata". Dietro il telefono fluttua la CIE in 3D.
 2. **Cosa sono SPID e CIE:** la carta d'identità per internet, poi la chiave che apre molte porte. Le due carte sono disegnate nelle proporzioni di una vera carta d'identità e sono inclinate in 3D con il CSS. La CIE è chiara e ha il chip, lo SPID è scuro e tratteggiato perché non esiste in forma fisica. Su entrambe scorre un riflesso, come su una tessera plastificata.
-3. **Come si usano a 15-16 anni:** cinque passaggi con un genitore su una linea numerata, accanto due riquadri (cosa si fa oggi, quanto costa) e sotto un riquadro scuro "Attenzione a" su phishing, doppio SPID e rischi della chiave unica.
+3. **Come si usano a 15-16 anni:** cinque passaggi con un genitore su una linea numerata, accanto due riquadri fermi (cosa si fa oggi, quanto costa) e sotto un riquadro scuro "Attenzione a" su phishing, doppio SPID e rischi della chiave unica.
 4. **Pro e contro**, accostati riga per riga con un "vs" in mezzo. Pro in verde, contro in ambra, ognuno con l'etichetta scritta, così il significato non dipende dal colore.
 5. **Chiusura** su una fascia blu con l'azione finale. In fondo, un piè di pagina con la data e il commit della pubblicazione.
 
 ### La grafica
 
-- **Colori:** blu notte per l'apertura, color carta per le sezioni, blu per i link e la chiusura, giallo come evidenziatore, verde per i pro e ambra per i contro. Il testo sta sempre su un colore pieno, così il contrasto si può misurare (controllo 7).
+- **Colori:** blu notte per l'apertura, color carta per le sezioni, blu per i link e la chiusura, giallo per i punti da notare, verde per i pro e ambra per i contro. Il testo sta sempre su un colore pieno, così il contrasto si può misurare (controllo 7).
 - **Caratteri:** solo quelli già presenti sul computer (`system-ui`), più un carattere a spaziatura fissa per etichette e numeri, come su un modulo. Nessun font scaricato da fuori.
 - **Movimento:** il telefono fluttua, le carte si raddrizzano sotto il mouse, il riflesso scorre. Chi ha chiesto al sistema meno movimento (`prefers-reduced-motion`) vede tutto fermo.
 

@@ -16,7 +16,7 @@
   --chiaro-tenue: #aeb6ca; /* testo secondario su fondo scuro */
   --blu: #2448e0;          /* link, SPID e fascia finale */
   --azzurro: #a3b8ff;      /* link su fondo scuro */
-  --giallo: #ffd43b;       /* evidenziatore */
+  --giallo: #ffd43b;       /* colore d'accento */
   --pro: #08703f;          /* verde dei vantaggi */
   --pro-fondo: #e3f3ea;
   --contro: #a3470a;       /* ambra dei dubbi */
@@ -183,17 +183,13 @@ a:hover { text-decoration-thickness: 2px; }
   align-items: center;
   padding-top: 2.5rem;
 }
-.apertura h1 { max-width: 14ch; }
+.apertura h1 { max-width: 14ch; line-height: 1.14; }
 .apertura .grande { max-width: 34rem; color: var(--chiaro); }
 
-/* "1998" evidenziato come con un pennarello */
+/* "1998" in giallo. Niente sfondo: così non tocca le righe vicine. */
 mark {
-  padding: 0 0.12em;
-  border-radius: 0.15em;
-  background: var(--giallo);
-  color: var(--inchiostro);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  background: none;
+  color: var(--giallo);
 }
 
 /* La tesi del sito, con una barra gialla a sinistra */
@@ -471,8 +467,7 @@ mark {
   .riquadri { grid-template-columns: 1fr 1fr; }
 }
 
-/* Sul computer: i passaggi a sinistra, i due riquadri a destra.
-   I riquadri restano fermi (sticky) mentre si scorrono i passaggi. */
+/* Sul computer: i passaggi a sinistra, i due riquadri a destra, fermi al loro posto. */
 @media (min-width: 60rem) {
   .come .colonna {
     display: grid;
@@ -482,8 +477,6 @@ mark {
   }
   .come .colonna > * { grid-column: 1; }
   .come .riquadri {
-    position: sticky;
-    top: 2rem;
     grid-column: 2;
     grid-row: 2 / span 4;
     margin-top: 0;
