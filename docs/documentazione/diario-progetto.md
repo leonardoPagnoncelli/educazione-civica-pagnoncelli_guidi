@@ -178,12 +178,12 @@ Punto di attenzione: le fonti divergono sulle soglie d'età e la legge è in con
 - Misure di Claude: con la scena che partiva al caricamento, Lighthouse dava prestazioni fra 0,70 e 0,77, sotto la soglia. Cause trovate: due contesti WebGL, una mappa d'ambiente pesante, la compilazione dei materiali durante il caricamento. Correzioni: un solo contesto, niente mappa d'ambiente, scena avviata al primo movimento del mouse. Risultato: Lighthouse 1,00 su prestazioni, accessibilità e SEO; con la scheda grafica la scena occupa la pagina per circa 0,2 secondi, una volta sola.
 - Pipeline: Lighthouse usa le impostazioni da computer (`preset: desktop`). Il controllo 1 cerca i segnaposto anche nel nostro JavaScript (`src`).
 - Controlli rieseguiti sul nostro computer: 1, 2, 3, 5, 6, 7 (`pa11y-ci`, 0 errori) e 8 (Lighthouse, tre esecuzioni). `lychee` non è installato sul nostro computer e gira su GitHub.
-- Alla fine della fase Claude fa il push dei file sul repository dall'account di Guidi.
+- Alla fine della fase Claude fa il push dei file sul repository dall'account di Guidi. Primo run su GitHub: i controlli passano tutti (`lychee` 21 link su 22 a posto, uno saltato perché non controllabile, nessun errore), `deploy` fallisce perché `deploy-pages` non trova il pacchetto preparato nello stesso job (problema noto, issue 451 di `actions/deploy-pages`). Correzione di Claude: il pacchetto per Pages si prepara alla fine del job `qualita`.
 
 ## Prossimi passi
 
 1. Pagnoncelli attiva Pages con sorgente GitHub Actions (Settings, Pages).
-2. Primo run: controllare `lychee` sui 14 link esterni e i punteggi Lighthouse sul computer di GitHub.
+2. Dopo l'attivazione di Pages: controllare che il deploy riesca e che il sito pubblicato si apra.
 3. Provare la scena 3D sul computer della presentazione.
 4. Rileggere a mano la pagina dell'Università di Milano e lo stato del decreto 190/2026 il giorno prima della presentazione.
 5. Studiare la spiegazione riga per riga della pipeline e della scena 3D, perché la traccia permette domande orali.

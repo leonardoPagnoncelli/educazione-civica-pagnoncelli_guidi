@@ -6,7 +6,7 @@ Progetto di Educazione Civica e TPSIT. Il sito spiega SPID e CIE a chi usa i soc
 - **Repository:** https://github.com/leonardoPagnoncelli/educazione-civica-pagnoncelli_guidi
 - **Sito pubblicato:** https://leonardopagnoncelli.github.io/educazione-civica-pagnoncelli_guidi/ (compare dopo il primo deploy riuscito)
 
-**Stato del lavoro al 10-12-2026:** sito e pipeline sono scritti. Tutti gli otto controlli sono stati provati fuori da GitHub, sia nel caso che passa sia nel caso che blocca. Una revisione ha poi corretto due dati del sito (la norma sui social, non ancora legge, e i prezzi dello SPID) e alcuni punti della pipeline. Dopo la revisione la grafica è stata rifatta, pensata per il computer, con una scena 3D in apertura fatta con Three.js. Sul nostro computer passano tutti i controlli che si possono eseguire qui, e Lighthouse misura 1,00 su prestazioni, accessibilità e SEO. Resta da provare su GitHub quello che fuori da GitHub non si può provare, elencato nella sezione sulla pipeline.
+**Stato del lavoro al 10-12-2026:** sito e pipeline sono scritti. Tutti gli otto controlli sono stati provati fuori da GitHub, sia nel caso che passa sia nel caso che blocca. Una revisione ha poi corretto due dati del sito (la norma sui social, non ancora legge, e i prezzi dello SPID) e alcuni punti della pipeline. Dopo la revisione la grafica è stata rifatta, pensata per il computer, con una scena 3D in apertura fatta con Three.js. Sul nostro computer passano tutti i controlli che si possono eseguire qui, e Lighthouse misura 1,00 su prestazioni, accessibilità e SEO. Al primo run su GitHub i controlli sono passati tutti. Manca il primo deploy, che richiede di attivare GitHub Pages (sezione sulla pipeline).
 
 ## Target e messaggio chiave
 
@@ -123,8 +123,9 @@ Ogni comando termina con un codice di uscita: 0 significa che è andato bene, qu
 
 - `controlli-sorgente` e `build` non dipendono l'uno dall'altro, quindi partono insieme e la pipeline finisce prima.
 - `qualita` aspetta `build` perché controlla il sito già costruito e minificato, quello che leggeranno gli utenti. Se i controlli lavorassero sul sorgente, non vedrebbero i guasti della minificazione.
-- Ogni job gira su un computer nuovo. Per questo `build` salva la cartella `dist/` come artefatto (`upload-artifact`) e `qualita` e `deploy` la scaricano (`download-artifact`).
-- `deploy` raccoglie i risultati e pubblica con `upload-pages-artifact` e `deploy-pages`.
+- Ogni job gira su un computer nuovo. Per questo `build` salva la cartella `dist/` come artefatto (`upload-artifact`) e `qualita` la scarica (`download-artifact`).
+- Se i controlli 7 e 8 passano, `qualita` prepara il pacchetto per Pages (`upload-pages-artifact`) con il sito appena controllato.
+- `deploy` aspetta tutti i controlli e pubblica il pacchetto con `deploy-pages`. Al primo run il pacchetto stava nel job `deploy`, insieme alla pubblicazione, e `deploy-pages` non l'ha trovato: è un problema noto dell'azione (issue 451 di `actions/deploy-pages`), che si evita preparando il pacchetto in un job precedente, come nel modello ufficiale di GitHub.
 
 ### Node e permessi
 
@@ -150,11 +151,12 @@ Le configurazioni stanno in file separati con commenti in italiano: `.htmlvalida
 
 Ogni controllo è stato eseguito sul sito vero nell'ambiente di lavoro di Claude, non sul nostro computer, prima nel caso che passa e poi nel caso che blocca. Lo schema è sempre lo stesso: un comando che fallisce, l'esito letto dal codice di uscita, poi il ritorno al sito integro e un nuovo passaggio. Le prove usano i comandi scritti nel file `pages.yml`. La pipeline a quattro job è stata provata eseguendo i passi dei job in ordine, ognuno in una copia pulita del repository, con la cartella `dist/` passata da `build` a `qualita` come farebbe l'artefatto. Dopo la revisione, i controlli 1, 2, 3, 5 e 6 sono stati rieseguiti sul nostro computer, su una copia del sito corretto: passano tutti, e `html-validate` blocca ancora se si toglie l'`alt` all'immagine. Dopo la nuova grafica e la scena 3D abbiamo rieseguito sul nostro computer i controlli 1, 2, 3, 5 e 6, e anche il 7 (`pa11y-ci`, 0 errori) e l'8 (Lighthouse, 1,00 su prestazioni, accessibilità e SEO in tre esecuzioni). La scena 3D l'abbiamo provata nel browser con la scheda grafica: parte al primo movimento del mouse e la console non segnala errori.
 
-Si potrà provare solo al primo push su GitHub:
+Il primo run su GitHub (10-12-2026) ha provato quello che fuori da GitHub non si poteva provare:
 
-- le azioni di GitHub (`checkout`, `setup-node`, `upload-artifact`, `download-artifact`, `upload-pages-artifact`, `deploy-pages`, `lychee-action`), usate in versioni stabili note. Ne esistono di più recenti;
-- `lychee` sui 14 link esterni. In locale è stato provato in modalità offline, che controlla solo i file interni. Nella configurazione accettiamo anche le risposte 403 e 429, perché alcuni siti istituzionali rispondono così ai programmi anche quando la pagina esiste. Un link morto risponde 404 o non risponde, e quello fallisce;
-- i punteggi Lighthouse sul computer di GitHub, che possono differire da quelli misurati qui.
+- `controlli-sorgente`, `build` e `qualita` sono passati. Le azioni di GitHub (`checkout`, `setup-node`, `upload-artifact`, `download-artifact`, `lychee-action`) funzionano;
+- `lychee` ha controllato 22 link: i 14 esterni e i file e le ancore interne. 21 sono a posto, nessun errore. Uno non è controllabile per natura (`data:,`, l'icona vuota della scheda) e viene saltato. Nella configurazione accettiamo anche le risposte 403 e 429, perché alcuni siti istituzionali rispondono così ai programmi anche quando la pagina esiste. Un link morto risponde 404 o non risponde, e quello fallisce;
+- `pa11y-ci` e Lighthouse sono passati anche sul computer di GitHub, con le soglie di 0,9;
+- `deploy` è fallito perché non trovava il pacchetto per Pages (vedi "Perché quattro job"). Dopo la correzione resta da vedere il primo deploy riuscito, che richiede l'impostazione qui sotto.
 
 Per pubblicare serve una sola impostazione a mano: nel repository, **Settings, Pages, Build and deployment, Source: GitHub Actions**. Può farla solo il proprietario del repository (Leonardo). Finché non è fatta, i controlli girano ma il job `deploy` fallisce.
 
@@ -221,5 +223,5 @@ Le fonti con il segno (sito) compaiono anche come link nella pagina.
 - **Decreto-legge 190/2026.** Il sito dice che al 10 dicembre 2026 è all'esame della Camera. Dal 9 dicembre il testo è nell'Aula della Camera, poi passa al Senato, e va convertito entro il 21 dicembre. La frase quindi diventerà vecchia prima della presentazione: da rileggere sulla pagina della Camera il giorno prima e da aggiornare, anche il condizionale se il testo diventa legge.
 - **Costi dei gestori.** PMI.it, aggiornato al 26 novembre 2026, elenca sei gestori senza canone (Sielte, Lepida, EtnaID, Intesi Group, ID InfoCamere, TIM ID) e cinque a pagamento da 5,98 a 12,19 euro l'anno (Aruba, InfoCert, Poste, Register.it, Namirial). TeamSystem esce dallo SPID il 17 dicembre 2026. I prezzi cambiano spesso: da rileggere sul listino.
 - **Pagina della rivista dell'Università di Milano.** Si apre da browser, ma ai programmi mostra una pagina anti-bot con risposta 200. Quindi `lychee` la dà per buona anche senza vedere l'articolo. Da rileggere a mano la frase sull'età dichiarata.
-- **Primo run su GitHub.** Controllare che `lychee` non segnali link esterni e che Lighthouse resti sopra 0,9. Se i punteggi oscillano troppo, la soglia si abbassa in `lighthouserc.json` e si annota qui il motivo.
+- **Run su GitHub.** Al primo run `lychee` e Lighthouse sono passati. Se in un run successivo i punteggi oscillano troppo, la soglia si abbassa in `lighthouserc.json` e si annota qui il motivo. Dopo l'attivazione di Pages, controllare che il sito pubblicato si apra.
 - **Scena 3D sul computer della presentazione.** Parte al primo movimento del mouse e solo con una scheda grafica e uno schermo largo. Da provare prima sul computer della scuola: se la scena non compare, il sito resta completo senza.

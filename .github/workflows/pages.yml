@@ -141,6 +141,14 @@ jobs:
       - name: 8 Lighthouse
         run: npx --yes @lhci/cli@0.17.0 autorun --config=lighthouserc.json
 
+      # Se i controlli 7 e 8 sono passati, prepara il pacchetto per Pages con il sito controllato.
+      # Sta qui e non nel job deploy: caricarlo e pubblicarlo nello stesso job a volte fa fallire
+      # deploy-pages, che non trova il pacchetto (problema noto: actions/deploy-pages, issue 451).
+      - name: Prepara il pacchetto per Pages
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
   # Job 4: pubblica. Parte solo se i controlli sul sorgente e sulla qualità sono passati.
   deploy:
     needs: [controlli-sorgente, qualita]
@@ -153,17 +161,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Scarica il sito costruito
-        uses: actions/download-artifact@v4
-        with:
-          name: sito
-          path: dist
-
-      - name: Prepara il pacchetto per Pages
-        uses: actions/upload-pages-artifact@v4
-        with:
-          path: dist
-
+      # Pubblica il pacchetto preparato dal job qualita.
       - name: Pubblica su GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
