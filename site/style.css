@@ -123,6 +123,46 @@ a:hover { text-decoration-thickness: 2px; }
   .scena-3d { display: none; }
 }
 
+/* Le scene 3D piccole nelle sezioni: la chiave in "Cosa sono" e la bilancia in "Pro e contro".
+   Sono posizionate sopra uno spazio che è già vuoto e non occupano posto nella pagina:
+   se la scena non parte, la pagina resta identica. Compaiono con la stessa dissolvenza. */
+.tela-3d { display: none; }
+@media (min-width: 60rem) {
+  .tela-3d {
+    display: block;
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1.2s ease;
+  }
+  .tela-3d.pronta { opacity: 1; }
+
+  /* La chiave sta nella colonna dei testi, subito sotto il riquadro sulla chiave.
+     In una griglia, un elemento con position: absolute si misura sulla cella che gli assegniamo.
+     Inizio e fine vanno scritti tutti e due: con la sola linea di inizio arriverebbe al bordo della griglia.
+     Il selettore è lungo apposta: deve vincere su ".cosa-sono .colonna > *", scritto più sotto. */
+  .cosa-sono { overflow: clip; }
+  .cosa-sono .colonna { position: relative; }
+  .cosa-sono .colonna > .tela-chiave {
+    grid-column: 1 / 2;
+    grid-row: 6 / 7;
+    top: 0.5rem;
+    left: 0;
+    width: 100%;
+    height: 13rem;
+  }
+
+  /* La bilancia sta a destra del titolo "Pro e contro", sopra i riquadri. */
+  .confronto { overflow: clip; }
+  .confronto .colonna { position: relative; }
+  .tela-bilancia {
+    top: -5rem;
+    right: 0;
+    width: 26rem;
+    height: 13.5rem;
+  }
+}
+
 .apertura :focus-visible, .chiusura :focus-visible, .attenzione :focus-visible, .piede :focus-visible {
   outline-color: var(--giallo);
 }

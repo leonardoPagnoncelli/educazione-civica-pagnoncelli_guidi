@@ -95,8 +95,8 @@ Link e configurazione sono lasciati al costruttore: file di configurazione per `
 ```
 .github/workflows/pages.yml
 site/index.html, site/style.css, site/img/*.png
-site/js/         (scena 3D compressa, con Three.js)
-src/scena-3d/    (codice leggibile della scena 3D)
+site/js/         (scene 3D compresse, con Three.js)
+src/scena-3d/    (codice leggibile delle scene 3D)
 dist/            (generata dalla pipeline, non versionata)
 README.md
 configurazioni dei controlli

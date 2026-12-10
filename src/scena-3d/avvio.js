@@ -1,18 +1,18 @@
-// Avvio della scena 3D in apertura.
+// Avvio delle scene 3D: la carta in apertura, la chiave in "Cosa sono", la bilancia in "Pro e contro".
 //
-// Questo file è piccolo e parte subito. Decide SE caricare la scena 3D e QUANDO:
+// Questo file è piccolo e parte subito. Decide SE caricare le scene 3D e QUANDO:
 // Three.js pesa, quindi lo scarichiamo solo se serve, dopo il resto della pagina
 // e al primo segno di vita del visitatore (mouse, rotella o tastiera).
 // Accendere la grafica 3D blocca la pagina per qualche centinaio di millisecondi:
 // farlo mentre il visitatore muove il mouse non ferma né lo scorrimento né i clic.
-// Se la scena non parte, il sito resta uguale, con la grafica fatta in CSS.
+// Se le scene non partono, il sito resta uguale, con la grafica fatta in CSS.
 
 const tela = document.querySelector(".scena-3d");
 
 // 1. Schermo largo: il sito è pensato per il computer.
 const schermoLargo = window.matchMedia("(min-width: 60rem)").matches;
 
-// 2. Chi ha chiesto al sistema meno movimento vede la carta ferma.
+// 2. Chi ha chiesto al sistema meno movimento vede le scene ferme.
 const menoMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // 3. Serve una vera scheda grafica. Senza, il browser disegna il 3D con il processore
@@ -44,12 +44,34 @@ function alPrimoSegnale(fai) {
   else window.addEventListener("load", ascolta, { once: true });
 }
 
+// 5. Le altre scene partono dopo la carta, una alla volta, quando il browser non ha altro da fare.
+//    Ognuna apre un suo contesto WebGL, che costa qualche decina di millisecondi:
+//    così quel lavoro non capita mentre il visitatore scorre la pagina.
+const ALTRE_SCENE = [
+  [".tela-chiave", () => import("./chiave.js")],
+  [".tela-bilancia", () => import("./bilancia.js")],
+];
+
+const quandoLibero = () => new Promise((fatto) => {
+  if ("requestIdleCallback" in window) requestIdleCallback(() => fatto(), { timeout: 2000 });
+  else setTimeout(fatto, 300);
+});
+
 if (tela && schermoLargo) {
   alPrimoSegnale(async () => {
     const gl = contestoGrafico();
     if (!gl) return;
+    const movimento = !menoMovimento;
     // import() scarica il file della scena (con Three.js) solo in questo momento.
     const { avviaScena } = await import("./scena.js");
-    avviaScena(tela, gl, { movimento: !menoMovimento });
+    await avviaScena(tela, gl, { movimento });
+
+    for (const [selettore, carica] of ALTRE_SCENE) {
+      const altraTela = document.querySelector(selettore);
+      if (!altraTela) continue;
+      await quandoLibero();
+      const { avvia } = await carica();
+      await avvia(altraTela, { movimento });
+    }
   });
 }

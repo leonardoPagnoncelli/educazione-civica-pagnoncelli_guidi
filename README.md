@@ -6,7 +6,7 @@ Progetto di Educazione Civica e TPSIT. Il sito spiega SPID e CIE a chi usa i soc
 - **Repository:** https://github.com/leonardoPagnoncelli/educazione-civica-pagnoncelli_guidi
 - **Sito pubblicato:** https://leonardopagnoncelli.github.io/educazione-civica-pagnoncelli_guidi/ (compare dopo il primo deploy riuscito)
 
-**Stato del lavoro al 10-12-2026:** sito e pipeline sono scritti. Tutti gli otto controlli sono stati provati fuori da GitHub, sia nel caso che passa sia nel caso che blocca. Una revisione ha poi corretto due dati del sito (la norma sui social, non ancora legge, e i prezzi dello SPID) e alcuni punti della pipeline. Dopo la revisione la grafica è stata rifatta, pensata per il computer, con una scena 3D in apertura fatta con Three.js. Sul nostro computer passano tutti i controlli che si possono eseguire qui, e Lighthouse misura 1,00 su prestazioni, accessibilità e SEO. Al primo run su GitHub i controlli sono passati tutti. Manca il primo deploy, che richiede di attivare GitHub Pages (sezione sulla pipeline).
+**Stato del lavoro al 10-12-2026:** sito e pipeline sono scritti. Tutti gli otto controlli sono stati provati fuori da GitHub, sia nel caso che passa sia nel caso che blocca. Una revisione ha poi corretto due dati del sito (la norma sui social, non ancora legge, e i prezzi dello SPID) e alcuni punti della pipeline. Dopo la revisione la grafica è stata rifatta, pensata per il computer, con tre scene 3D fatte con Three.js: una carta d'identità in apertura, una chiave in "Cosa sono" e una bilancia in "Pro e contro". Sul nostro computer passano tutti i controlli che si possono eseguire qui, e Lighthouse misura 1,00 su prestazioni, accessibilità e SEO. Al primo run su GitHub i controlli sono passati tutti. Manca il primo deploy, che richiede di attivare GitHub Pages (sezione sulla pipeline).
 
 ## Target e messaggio chiave
 
@@ -27,17 +27,17 @@ Progetto di Educazione Civica e TPSIT. Il sito spiega SPID e CIE a chi usa i soc
   - l'obbligo per i social di verificare l'età sta nell'articolo 7-bis, che è stato aggiunto in commissione durante la conversione del decreto-legge 190/2026. Finché il Parlamento non approva, non è legge: il sito usa il condizionale ("obbligherebbe");
   - i canoni dello SPID sono cambiati: secondo PMI.it, aggiornato al 26 novembre 2026, cinque gestori chiedono da 5,98 a 12,19 euro l'anno, e con Aruba, se il genitore non rinnova, si perde anche lo SPID del figlio.
 - **Il sito non promette più di quello che sappiamo.** Non dice che i social imporranno lo SPID. Dice che il testo del decreto-legge 190/2026 in esame alla Camera obbligherebbe i social a verificare l'età e che, se diventa legge, il metodo lo deciderà l'AGCOM. Al 10 dicembre 2026 il testo è in discussione nell'Aula della Camera.
-- **Una pagina sola, in cinque sezioni, pensata per il computer.** Il sito si presenta in classe e si guarda dal PC: la composizione a più colonne e la scena 3D sono fatte per uno schermo largo. Su uno schermo stretto la pagina resta leggibile, in una colonna. Ogni controllo della pipeline lavora su un solo file HTML.
+- **Una pagina sola, in cinque sezioni, pensata per il computer.** Il sito si presenta in classe e si guarda dal PC: la composizione a più colonne e le scene 3D sono fatte per uno schermo largo. Su uno schermo stretto la pagina resta leggibile, in una colonna. Ogni controllo della pipeline lavora su un solo file HTML.
 - **Prima i contenuti, poi la grafica.** L'aspetto si è deciso dopo che i testi erano chiusi. La prima grafica non ci piaceva: l'abbiamo fatta rifare a Claude, poi abbiamo aggiunto il 3D, prendendo ispirazione da un modello di ThreeUI senza copiarne il codice.
 
 ## Struttura del sito
 
-La pagina è `site/index.html`, lo stile è `site/style.css`, l'immagine è `site/img/schermata-iscrizione.png`. La scena 3D sta in `site/js/` (file compressi) e il suo codice leggibile, con i commenti in italiano, in `src/scena-3d/`.
+La pagina è `site/index.html`, lo stile è `site/style.css`, l'immagine è `site/img/schermata-iscrizione.png`. Le scene 3D stanno in `site/js/` (file compressi) e il loro codice leggibile, con i commenti in italiano, in `src/scena-3d/`.
 
 1. **Apertura:** "Hai 15 anni. Scrivi 1998 e, per un social, sei un adulto. Nessun documento. Nessun controllo." Fondo scuro a quadretti, come la carta di un modulo, "1998" scritto in giallo, il telefono con la schermata d'iscrizione inclinato in 3D e un adesivo ironico "Età non verificata". Dietro il telefono fluttua la CIE in 3D.
-2. **Cosa sono SPID e CIE:** la carta d'identità per internet, poi la chiave che apre molte porte. Le due carte sono disegnate nelle proporzioni di una vera carta d'identità e sono inclinate in 3D con il CSS. La CIE è chiara e ha il chip, lo SPID è scuro e tratteggiato perché non esiste in forma fisica. Su entrambe scorre un riflesso, come su una tessera plastificata.
+2. **Cosa sono SPID e CIE:** la carta d'identità per internet, poi la chiave che apre molte porte. Le due carte sono disegnate nelle proporzioni di una vera carta d'identità e sono inclinate in 3D con il CSS. La CIE è chiara e ha il chip, lo SPID è scuro e tratteggiato perché non esiste in forma fisica. Su entrambe scorre un riflesso, come su una tessera plastificata. Sotto la frase sulla chiave, una chiave 3D punta a turno verso quattro porte: sanità, INPS, scuola e siti aderenti.
 3. **Come si usano a 15-16 anni:** cinque passaggi con un genitore su una linea numerata, accanto due riquadri fermi (cosa si fa oggi, quanto costa) e sotto un riquadro scuro "Attenzione a" su phishing, doppio SPID e rischi della chiave unica.
-4. **Pro e contro**, accostati riga per riga con un "vs" in mezzo. Pro in verde, contro in ambra, ognuno con l'etichetta scritta, così il significato non dipende dal colore.
+4. **Pro e contro**, accostati riga per riga con un "vs" in mezzo. Accanto al titolo, una bilancia 3D con il piatto dei pro e quello dei contro. Pro in verde, contro in ambra, ognuno con l'etichetta scritta, così il significato non dipende dal colore.
 5. **Chiusura** su una fascia blu con l'azione finale. In fondo, un piè di pagina con la data e il commit della pubblicazione.
 
 ### La grafica
@@ -46,16 +46,24 @@ La pagina è `site/index.html`, lo stile è `site/style.css`, l'immagine è `sit
 - **Caratteri:** solo quelli già presenti sul computer (`system-ui`), più un carattere a spaziatura fissa per etichette e numeri, come su un modulo. Nessun font scaricato da fuori.
 - **Movimento:** il telefono fluttua, le carte si raddrizzano sotto il mouse, il riflesso scorre. Chi ha chiesto al sistema meno movimento (`prefers-reduced-motion`) vede tutto fermo.
 
-### La scena 3D
+### Le scene 3D
 
-In apertura una carta d'identità elettronica in 3D fluttua dietro il telefono. È fatta con Three.js (versione 0.187.0, licenza MIT, testo della licenza in `site/js/LICENSE-three.txt`), una libreria che disegna il 3D nel browser con WebGL. Il messaggio: sul telefono c'è scritto 1998, la carta vera dice 2011.
+Le scene 3D sono tre e sono fatte con Three.js (versione 0.187.0, licenza MIT, testo della licenza in `site/js/LICENSE-three.txt`), una libreria che disegna il 3D nel browser con WebGL.
+
+1. **Apertura** (`scena.js`): una carta d'identità elettronica fluttua dietro il telefono. Il messaggio: sul telefono c'è scritto 1998, la carta vera dice 2011.
+2. **Cosa sono** (`chiave.js`): "una sola chiave apre molte porte". In alto quattro tessere, le porte che la frase della sezione nomina (sanità, INPS, scuola, siti aderenti). Sotto, una chiave blu ruota intorno alla sua testa, punta a turno verso ogni porta e gira su sé stessa come in una serratura; la porta indicata si accende con una cornice gialla.
+3. **Pro e contro** (`bilancia.js`): una bilancia con il piatto verde dei pro a sinistra e quello ambra dei contro a destra, come nella pagina. A riposo è in equilibrio, perché il sito mostra pro e contro con lo stesso peso; si inclina solo verso il lato dove passa il mouse.
+
+Come sono fatte:
 
 - **La carta** è una forma con gli angoli arrotondati, allungata in spessore (`ExtrudeGeometry`). Le facce sono disegnate con il canvas 2D: trama di sicurezza, chip, una sagoma al posto della foto, barre al posto di nome e cognome. Nessuna immagine da scaricare e nessun dato di una persona vera. Il materiale ha un riflesso arcobaleno, come gli ologrammi (`iridescence`).
-- **Il movimento:** la carta si inclina seguendo il mouse, ondeggia piano e ruota quando si scorre la pagina. A ogni fotogramma fa solo il 6% della strada verso la posizione voluta, così non scatta. Quando l'apertura esce dallo schermo, la scena smette di disegnare.
-- **Quando parte:** il file piccolo `avvio.js` decide se e quando caricare la scena. Parte solo se lo schermo è largo, se c'è una vera scheda grafica (senza, il 3D lo farebbe il processore e la pagina diventerebbe lenta) e al primo movimento del mouse, della rotella o della tastiera. Solo allora scarica `scena.js`, che contiene Three.js.
-- **Quanto costa:** `scena.js` pesa 576 KB, circa 143 KB compressi. Sul nostro computer, quando la scena parte, la pagina resta occupata in tutto per circa 0,2 secondi, una volta sola. Quando la scena partiva subito al caricamento, Lighthouse misurava 1,3-1,5 secondi di pagina bloccata e un punteggio di prestazioni fra 0,70 e 0,77, sotto la soglia di 0,9.
-- **Lighthouse non vede la scena:** non muove il mouse, quindi misura la pagina senza 3D. Lo diciamo apertamente: il punteggio 1,00 vale per la pagina com'è al primo caricamento. Sul computer di GitHub, che non ha una scheda grafica, la scena non partirebbe comunque.
-- **Senza la scena** (schermo stretto, niente scheda grafica, JavaScript spento) il sito resta uguale, con la grafica fatta in CSS: il 3D è solo decorazione, i contenuti stanno tutti nell'HTML.
+- **La chiave e la bilancia** sono fatte con forme semplici di Three.js: anelli (`TorusGeometry`), cilindri, sfere e parallelepipedi. Le scritte sulle tessere e sulle etichette PRO e CONTRO sono disegnate con il canvas 2D. Le parti uguali delle due scene (motore, luci, inquadratura, mouse) stanno in `piccola-scena.js`.
+- **Il movimento:** la carta si inclina seguendo il mouse, ondeggia piano e ruota quando si scorre la pagina. A ogni fotogramma ogni oggetto fa solo una piccola parte della strada verso la posizione voluta (il 5-6%), così non scatta. Quando una scena esce dallo schermo, smette di disegnare.
+- **Dove stanno:** la chiave e la bilancia sono messe sopra uno spazio che nella pagina era già vuoto, senza occupare posto. Se non partono, la pagina resta identica.
+- **Quando partono:** il file piccolo `avvio.js` decide se e quando caricare le scene. Partono solo se lo schermo è largo, se c'è una vera scheda grafica (senza, il 3D lo farebbe il processore e la pagina diventerebbe lenta) e al primo movimento del mouse, della rotella o della tastiera. Solo allora scarica `scena.js` e Three.js. Dopo la carta partono la chiave e la bilancia, una alla volta, quando il browser non ha altro da fare (`requestIdleCallback`): ognuna apre un suo contesto WebGL, e così quel lavoro non capita mentre si scorre la pagina.
+- **Quanto costa:** Three.js (`three.module.js`) pesa 575 KB, circa 141 KB compressi, e si scarica una volta sola per tutte e tre le scene. Il nostro codice delle scene pesa in tutto circa 12 KB. Sul nostro computer, quando partono tutte e tre le scene, la pagina resta occupata per circa 0,2 secondi in tutto, divisi in due o tre momenti brevi (misurati 113 + 62 ms in una prova, 154 + 61 ms in un'altra). Quando la scena partiva subito al caricamento, Lighthouse misurava 1,3-1,5 secondi di pagina bloccata e un punteggio di prestazioni fra 0,70 e 0,77, sotto la soglia di 0,9.
+- **Lighthouse non vede le scene:** non muove il mouse, quindi misura la pagina senza 3D. Lo diciamo apertamente: il punteggio 1,00 vale per la pagina com'è al primo caricamento. Sul computer di GitHub, che non ha una scheda grafica, le scene non partirebbero comunque.
+- **Senza le scene** (schermo stretto, niente scheda grafica, JavaScript spento, pagina aperta con un doppio clic sul file) il sito resta uguale, con la grafica fatta in CSS: il 3D è solo decorazione, i contenuti stanno tutti nell'HTML.
 
 #### Come si rigenera `site/js`
 
@@ -66,7 +74,7 @@ npm install --no-save three@0.187.0
 npx rolldown@1.0.3 src/scena-3d/avvio.js -d site/js -f esm -p browser -m --entry-file-names "[name].js" --chunk-file-names "[name].js" --legal-comments inline
 ```
 
-Rolldown unisce il nostro codice e le parti di Three.js che usiamo, e li comprime. Noi abbiamo usato Rolldown 1.0.3, che avevamo già sul computer, con gli stessi argomenti: rigenerando i file, escono identici byte per byte a quelli del repository. La versione con `npm install` e `npx` qui sopra scarica gli stessi pacchetti da npm e non l'abbiamo eseguita così. `avvio.js` resta piccolo e carica `scena.js` solo quando serve. La cartella `node_modules` non va nel repository.
+Rolldown unisce il nostro codice e le parti di Three.js che usiamo, e li comprime. Noi abbiamo usato Rolldown 1.0.3, che avevamo già sul computer, con gli stessi argomenti: rigenerando i file, escono identici byte per byte a quelli del repository. La versione con `npm install` e `npx` qui sopra scarica gli stessi pacchetti da npm e non l'abbiamo eseguita così. `avvio.js` resta piccolo e carica le scene e Three.js solo quando servono; Three.js finisce in un file a parte (`three.module.js`), usato da tutte e tre le scene. La cartella `node_modules` non va nel repository.
 
 ### Il confronto
 
@@ -101,6 +109,8 @@ Abbiamo discusso con Claude un punto alla volta, partendo dai cinque punti della
 | Sito pensato per il computer | Il sito si presenta e si guarda dal PC | Noi |
 | JavaScript e 3D con Three.js | Una scena 3D vera in apertura, invece di solo effetti CSS | Noi, dopo che Claude ci ha spiegato i rischi (peso, prestazioni, codice da saper spiegare) |
 | Scena 3D al primo movimento del mouse | Così il caricamento resta veloce e Lighthouse resta sopra 0,9 | Proposta di Claude, dopo le misure |
+| Altre scene 3D nelle sezioni | Una chiave in "Cosa sono" e una bilancia in "Pro e contro" | Noi; i soggetti sono proposta di Claude |
+| Bilancia in equilibrio a riposo | Il sito mostra pro e contro con lo stesso peso: la bilancia non deve pendere da sola | Proposta di Claude |
 | Lighthouse con impostazioni da computer | Coerente con il sito pensato per il PC | Proposta di Claude |
 | Soglie Lighthouse a 0,9 | Alte ma raggiungibili, dopo una misura di 1,00 in locale | Proposta di Claude, da confermare da noi |
 
@@ -141,15 +151,15 @@ Ogni comando termina con un codice di uscita: 0 significa che è andato bene, qu
 | 4 | Link rotti, `lychee` | controlli-sorgente | Visita ogni link della pagina. Una fonte che non risponde toglie credibilità al sito | Aggiunto un link a un file che non esiste | esce con 2, blocca (provato offline, vedi sotto) |
 | 5 | Peso delle immagini, `find -size +500k` | controlli-sorgente | Cerca immagini png, jpg, jpeg e webp sopra i 500 KB. Un'immagine pesante rallenta la pagina. `find` conta in blocchi da 1024 byte | Aggiunto un file `.png` da 600 KB | esce con 1, elenca il file |
 | 2 | Data e commit nel footer, `sed` | build | `sed` sostituisce `__DATA__` e `__COMMIT__` con la data (fuso Europe/Rome) e i primi sette caratteri del commit. Poi un `grep` verifica che nessun segnaposto sia rimasto, così il passo blocca anche quando `sed` non fa il suo lavoro | Cambiato il segnaposto cercato da `sed` (`__DATE__` al posto di `__DATA__`) | esce con 1, blocca |
-| 6 | Minificazione, `html-minifier-terser` | build | Copia il sito in `dist/` e toglie spazi e commenti dall'HTML. Poi `test -s` verifica che `dist/index.html` esista e non sia vuoto. Sul nostro sito l'HTML passa da 13.294 a 11.451 byte. CSS e JavaScript vengono copiati così come sono | Svuotato `site/index.html`, quindi `dist/index.html` esce vuoto | esce con 1, blocca |
+| 6 | Minificazione, `html-minifier-terser` | build | Copia il sito in `dist/` e toglie spazi e commenti dall'HTML. Poi `test -s` verifica che `dist/index.html` esista e non sia vuoto. Sul nostro sito l'HTML passa da 13.444 a 11.581 byte. CSS e JavaScript vengono copiati così come sono | Svuotato `site/index.html`, quindi `dist/index.html` esce vuoto | esce con 1, blocca |
 | 7 | Accessibilità, `pa11y-ci` | qualita | Apre il sito costruito in Chrome e applica le regole WCAG 2 livello AA (contrasto, etichette, struttura) | Testo grigio chiaro su fondo bianco | esce con 2, contrasto 1,52:1 invece di 4,5:1 |
-| 8 | Punteggio Lighthouse, `@lhci/cli` | qualita | Misura prestazioni, accessibilità e SEO del sito costruito, in tre esecuzioni, e pretende almeno 0,9 su ognuna. Usa le impostazioni da computer (`preset: desktop`), perché il sito è pensato per il PC. Sul sito vero in locale ha misurato 1,00 su tutte e tre, senza la scena 3D, che parte solo al primo movimento del mouse: la soglia lascia margine per le oscillazioni del computer di GitHub | Tolti titolo e descrizione della pagina | esce con 1, SEO 0,82 |
+| 8 | Punteggio Lighthouse, `@lhci/cli` | qualita | Misura prestazioni, accessibilità e SEO del sito costruito, in tre esecuzioni, e pretende almeno 0,9 su ognuna. Usa le impostazioni da computer (`preset: desktop`), perché il sito è pensato per il PC. Sul sito vero in locale ha misurato 1,00 su tutte e tre, senza le scene 3D, che partono solo al primo movimento del mouse: la soglia lascia margine per le oscillazioni del computer di GitHub | Tolti titolo e descrizione della pagina | esce con 1, SEO 0,82 |
 
 Le configurazioni stanno in file separati con commenti in italiano: `.htmlvalidate.json`, `lychee.toml`, `.pa11yci.json`, `lighthouserc.json`. Gli strumenti lanciati con `npx` sono bloccati a una versione precisa (per esempio `html-validate@11.28.0`), così non cambiano comportamento da soli. Le azioni di GitHub invece sono indicate con la versione principale (`@v4`, `lychee-action@v2`): ricevono le correzioni minori in automatico, e con loro anche la versione di `lychee`.
 
 ### Cosa abbiamo provato e cosa no
 
-Ogni controllo è stato eseguito sul sito vero nell'ambiente di lavoro di Claude, non sul nostro computer, prima nel caso che passa e poi nel caso che blocca. Lo schema è sempre lo stesso: un comando che fallisce, l'esito letto dal codice di uscita, poi il ritorno al sito integro e un nuovo passaggio. Le prove usano i comandi scritti nel file `pages.yml`. La pipeline a quattro job è stata provata eseguendo i passi dei job in ordine, ognuno in una copia pulita del repository, con la cartella `dist/` passata da `build` a `qualita` come farebbe l'artefatto. Dopo la revisione, i controlli 1, 2, 3, 5 e 6 sono stati rieseguiti sul nostro computer, su una copia del sito corretto: passano tutti, e `html-validate` blocca ancora se si toglie l'`alt` all'immagine. Dopo la nuova grafica e la scena 3D abbiamo rieseguito sul nostro computer i controlli 1, 2, 3, 5 e 6, e anche il 7 (`pa11y-ci`, 0 errori) e l'8 (Lighthouse, 1,00 su prestazioni, accessibilità e SEO in tre esecuzioni). La scena 3D l'abbiamo provata nel browser con la scheda grafica: parte al primo movimento del mouse e la console non segnala errori.
+Ogni controllo è stato eseguito sul sito vero nell'ambiente di lavoro di Claude, non sul nostro computer, prima nel caso che passa e poi nel caso che blocca. Lo schema è sempre lo stesso: un comando che fallisce, l'esito letto dal codice di uscita, poi il ritorno al sito integro e un nuovo passaggio. Le prove usano i comandi scritti nel file `pages.yml`. La pipeline a quattro job è stata provata eseguendo i passi dei job in ordine, ognuno in una copia pulita del repository, con la cartella `dist/` passata da `build` a `qualita` come farebbe l'artefatto. Dopo la revisione, i controlli 1, 2, 3, 5 e 6 sono stati rieseguiti sul nostro computer, su una copia del sito corretto: passano tutti, e `html-validate` blocca ancora se si toglie l'`alt` all'immagine. Dopo la nuova grafica e la scena 3D abbiamo rieseguito sul nostro computer i controlli 1, 2, 3, 5 e 6, e anche il 7 (`pa11y-ci`, 0 errori) e l'8 (Lighthouse, 1,00 su prestazioni, accessibilità e SEO in tre esecuzioni). La scena 3D l'abbiamo provata nel browser con la scheda grafica: parte al primo movimento del mouse e la console non segnala errori. Dopo l'aggiunta della chiave e della bilancia abbiamo rifatto le stesse prove: i controlli passano, Lighthouse resta a 1,00, e nel browser partono tutte e tre le scene senza errori in console.
 
 Il primo run su GitHub (10-12-2026) ha provato quello che fuori da GitHub non si poteva provare:
 
@@ -169,10 +179,10 @@ La versione a due job (`verifica` e `deploy`), con gli stessi otto controlli, è
 - **Strumento:** Claude (Anthropic, modello Opus 5.5) nell'app Claude per computer. In una seconda sessione, Claude Code nella stessa app, con lo stesso modello.
 - **Cosa ha fatto Claude:** ha guidato il brainstorming con una domanda alla volta, ha cercato e letto le fonti sul web, ha proposto struttura, tono e organizzazione della pipeline, ha scritto i testi, il codice del sito (HTML e CSS), la pipeline e i file di configurazione, ha disegnato la schermata d'iscrizione e ha provato i controlli nel suo ambiente di lavoro.
 - **Revisione (seconda sessione):** Claude Code ha riletto tutto il lavoro e ricontrollato le fonti. Ha trovato una frase che dava per legge una norma non ancora approvata, un prezzo dello SPID non più aggiornato, la versione di Node non fissata nella pipeline e alcune incoerenze fra i documenti, e le ha corrette.
-- **Grafica e 3D (seconda sessione):** su nostra richiesta Claude Code ha rifatto la grafica, ridisegnato la schermata d'iscrizione e scritto la scena 3D con Three.js. Ha misurato quanto rallentava la pagina e, visto che Lighthouse scendeva sotto 0,9, ha spostato l'avvio della scena al primo movimento del mouse.
+- **Grafica e 3D (seconda sessione):** su nostra richiesta Claude Code ha rifatto la grafica, ridisegnato la schermata d'iscrizione e scritto la scena 3D con Three.js. Ha misurato quanto rallentava la pagina e, visto che Lighthouse scendeva sotto 0,9, ha spostato l'avvio della scena al primo movimento del mouse. Poi, su nostra richiesta, ha aggiunto la chiave e la bilancia 3D e ha misurato di nuovo.
 - **Cosa abbiamo deciso noi:** target, messaggio, ostacolo del lettore, pro e contro, azione finale, quali controlli mettere in pipeline e come organizzarli, rifare la grafica, il sito pensato per il computer e il 3D con Three.js. Dove la proposta era di Claude lo abbiamo indicato nella tabella sopra.
 - **Come controlliamo i contenuti:** ogni dato ha una fonte. Claude ha riletto le fonti ufficiali (linee guida AgID, delibera AGCOM, Camera dei deputati, Poste Italiane) e ha segnalato dove i fatti non reggevano. Prima di consegnare ricontrolliamo i punti segnati nell'ultima sezione.
-- **Regola che seguiamo:** usiamo solo ciò che sappiamo spiegare. Ogni riga della pipeline e del codice della scena 3D (`src/scena-3d/`) ha un commento in italiano e la spiegazione sta in questo README. Three.js è una libreria esterna: spieghiamo cosa le chiediamo di fare, non come funziona al suo interno.
+- **Regola che seguiamo:** usiamo solo ciò che sappiamo spiegare. Ogni riga della pipeline e del codice delle scene 3D (`src/scena-3d/`) ha un commento in italiano e la spiegazione sta in questo README. Three.js è una libreria esterna: spieghiamo cosa le chiediamo di fare, non come funziona al suo interno.
 
 ### Prompt principali (le nostre parole)
 
@@ -195,6 +205,10 @@ La versione a due job (`verifica` e `deploy`), con gli stessi otto controlli, è
 17. "dopo io voglio implementare oltre a javascript anche elementi in 3D, effetti, animazioni e il resto, se c'è qualcosa che lo blocca dimmelo e vediamo se si può aggirare o toglierlo"
 18. "non devi adattarlo per un telefono fallo per pc"
 19. "lo stile 3D cercalo in questa pagina: https://threeui.com/landing-pages/folvra qua dentro hai tantissime fonti d'ispirazione dove guardare"
+20. "allora eccpo i punti che mi piacciono e i punti che andrei a migliorare graficamente: all'inizio la scritta 1998 in nero con lo sfondo giallo è orribile […] nella sezione come si usa, i riquadri a sinistra che scendono con la pagina non mi piacciono […]"
+21. "togli la sottolineatura e lascia il colore giallo per ora"
+22. "perche non ci sono elementi in 3D fatti con js o con gli altri enti?"
+23. "Sì, aggiungili"
 
 ## Fonti consultate
 
@@ -215,7 +229,7 @@ Le fonti con il segno (sito) compaiono anche come link nella pagina.
 - (sito) Il dibattito su proteggere i minori e identificare tutti: https://www.agendadigitale.eu/sicurezza/proteggere-i-minori-o-identificare-tutti-il-dilemma-delleta-digitale/
 - (sito) App IO e minorenni dai 14 anni: https://www.punto-informatico.it/app-io-minorenni-accesso-14-anni-verifica-eta/
 - Ispirazione per lo stile 3D (solo idee, nessun codice o immagine copiati): https://threeui.com/landing-pages/folvra
-- Three.js, la libreria della scena 3D (licenza MIT): https://threejs.org
+- Three.js, la libreria delle scene 3D (licenza MIT): https://threejs.org
 - Consultata per la verifica: sintesi delle linee guida AgID su notifiche e poteri del genitore: https://www.agendadigitale.eu/cittadinanza-digitale/identita-digitale/spid-per-i-minori-come-farlo-tutto-quello-che-ce-da-sapere/
 
 ## Da ricontrollare prima della presentazione
@@ -224,4 +238,4 @@ Le fonti con il segno (sito) compaiono anche come link nella pagina.
 - **Costi dei gestori.** PMI.it, aggiornato al 26 novembre 2026, elenca sei gestori senza canone (Sielte, Lepida, EtnaID, Intesi Group, ID InfoCamere, TIM ID) e cinque a pagamento da 5,98 a 12,19 euro l'anno (Aruba, InfoCert, Poste, Register.it, Namirial). TeamSystem esce dallo SPID il 17 dicembre 2026. I prezzi cambiano spesso: da rileggere sul listino.
 - **Pagina della rivista dell'Università di Milano.** Si apre da browser, ma ai programmi mostra una pagina anti-bot con risposta 200. Quindi `lychee` la dà per buona anche senza vedere l'articolo. Da rileggere a mano la frase sull'età dichiarata.
 - **Run su GitHub.** Al primo run `lychee` e Lighthouse sono passati. Se in un run successivo i punteggi oscillano troppo, la soglia si abbassa in `lighthouserc.json` e si annota qui il motivo. Dopo l'attivazione di Pages, controllare che il sito pubblicato si apra.
-- **Scena 3D sul computer della presentazione.** Parte al primo movimento del mouse e solo con una scheda grafica e uno schermo largo. Da provare prima sul computer della scuola: se la scena non compare, il sito resta completo senza.
+- **Scene 3D sul computer della presentazione.** Partono al primo movimento del mouse e solo con una scheda grafica e uno schermo largo. Da provare prima sul computer della scuola: se le scene non compaiono, il sito resta completo senza.

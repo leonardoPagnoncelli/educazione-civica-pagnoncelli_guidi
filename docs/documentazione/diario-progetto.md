@@ -1,6 +1,6 @@
 # Diario del progetto: sito sull'identità digitale
 
-Appunti di lavoro per il README. Ultimo aggiornamento: 10-12-2026, sera (fase 4, grafica e 3D).
+Appunti di lavoro per il README. Ultimo aggiornamento: 10-12-2026, sera (fase 5, ritocchi grafici e altre scene 3D).
 Regola del diario: ogni decisione indica chi l'ha presa (Guidi o proposta di Claude approvata da Guidi), perché la valutazione guarda le scelte dello studente.
 
 ## Strumenti di IA usati
@@ -9,6 +9,7 @@ Regola del diario: ogni decisione indica chi l'ha presa (Guidi o proposta di Cla
 - Fasi 1 e 2: brainstorming guidato sui punti della consegna, ricerca di fonti sul web, scrittura dei testi, del codice del sito e della pipeline GitHub Actions.
 - Fase 3: Claude Code, nella stessa app e con lo stesso modello, per la revisione di tutto il lavoro e le correzioni.
 - Fase 4: Claude Code, stessa sessione, per la nuova grafica, la scena 3D con Three.js, i controlli rieseguiti e il push.
+- Fase 5: Claude Code, stessa sessione, per i ritocchi grafici chiesti da Guidi e due nuove scene 3D.
 
 ## Prompt principali di Guidi
 
@@ -180,10 +181,19 @@ Punto di attenzione: le fonti divergono sulle soglie d'età e la legge è in con
 - Controlli rieseguiti sul nostro computer: 1, 2, 3, 5, 6, 7 (`pa11y-ci`, 0 errori) e 8 (Lighthouse, tre esecuzioni). `lychee` non è installato sul nostro computer e gira su GitHub.
 - Alla fine della fase Claude fa il push dei file sul repository dall'account di Guidi. Primo run su GitHub: i controlli passano tutti (`lychee` 21 link su 22 a posto, uno saltato perché non controllabile, nessun errore), `deploy` fallisce perché `deploy-pages` non trova il pacchetto preparato nello stesso job (problema noto, issue 451 di `actions/deploy-pages`). Correzione di Claude: il pacchetto per Pages si prepara alla fine del job `qualita`.
 
+## Fase 5: ritocchi grafici e altre scene 3D (10-12-2026, sera)
+
+- Giudizio di Guidi sulla nuova grafica: il "1998" nero su fondo giallo non gli piace, perché arriva a toccare la riga sopra; i riquadri della sezione "Come si usa" che scendono con la pagina non gli piacciono, perché coprono le scritte sotto. Il resto per ora va bene.
+- Correzioni: il "1998" ora è scritto in giallo, senza sfondo, con le righe del titolo un po' più distanziate. Claude aveva provato anche una sottolineatura rossa ondulata, tolta su richiesta di Guidi ("togli la sottolineatura e lascia il colore giallo per ora"). I riquadri di "Come si usa" restano fermi accanto ai passaggi. Commit e push fatti su richiesta di Guidi.
+- Domanda di Guidi: perché non ci sono elementi 3D fatti con JavaScript. Risposta di Claude: la carta in apertura c'è, ma parte solo al primo movimento del mouse, con una scheda grafica e su uno schermo largo, e non parte se la pagina è aperta con un doppio clic sul file. Decisione di Guidi: aggiungere altri elementi 3D.
+- Nuove scene (soggetti proposti da Claude): in "Cosa sono" una chiave che punta a turno verso quattro porte (sanità, INPS, scuola, siti aderenti, i servizi nominati nella pagina); in "Pro e contro" una bilancia con i piatti PRO e CONTRO, in equilibrio a riposo perché il sito mostra pro e contro con lo stesso peso, che si inclina verso il lato dove passa il mouse.
+- Scelte di Claude: le due scene stanno sopra spazi già vuoti, quindi senza 3D la pagina resta identica; partono dopo la carta, una alla volta, quando il browser è libero; Three.js è in un file comune alle tre scene. Prima versione della chiave scartata da Claude perché le tessere che giravano coprivano la chiave.
+- Misure: prima del primo movimento del mouse il browser scarica solo `avvio.js`. Con tutte e tre le scene la pagina resta occupata per circa 0,2 secondi in tutto, in due o tre momenti brevi. Lighthouse resta a 1,00 su prestazioni, accessibilità e SEO; `pa11y-ci` 0 errori.
+
 ## Prossimi passi
 
 1. Pagnoncelli attiva Pages con sorgente GitHub Actions (Settings, Pages).
 2. Dopo l'attivazione di Pages: controllare che il deploy riesca e che il sito pubblicato si apra.
-3. Provare la scena 3D sul computer della presentazione.
+3. Provare le scene 3D sul computer della presentazione.
 4. Rileggere a mano la pagina dell'Università di Milano e lo stato del decreto 190/2026 il giorno prima della presentazione.
 5. Studiare la spiegazione riga per riga della pipeline e della scena 3D, perché la traccia permette domande orali.
