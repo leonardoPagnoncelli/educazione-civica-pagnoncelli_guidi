@@ -60,10 +60,10 @@ Come sono fatte:
 - **La chiave e la bilancia** sono fatte con forme semplici di Three.js: anelli (`TorusGeometry`), cilindri, sfere e parallelepipedi. Le scritte sulle tessere e sulle etichette PRO e CONTRO sono disegnate con il canvas 2D. Le parti uguali delle due scene (motore, luci, inquadratura, mouse) stanno in `piccola-scena.js`.
 - **Il movimento:** la carta si inclina seguendo il mouse, ondeggia piano e ruota quando si scorre la pagina. A ogni fotogramma ogni oggetto fa solo una piccola parte della strada verso la posizione voluta (il 5-6%), così non scatta. Quando una scena esce dallo schermo, smette di disegnare.
 - **Dove stanno:** la chiave e la bilancia sono messe sopra uno spazio che nella pagina era già vuoto, senza occupare posto. Se non partono, la pagina resta identica.
-- **Quando partono:** il file piccolo `avvio.js` decide se e quando caricare le scene. Partono solo se lo schermo è largo, se c'è una vera scheda grafica (senza, il 3D lo farebbe il processore e la pagina diventerebbe lenta) e al primo movimento del mouse, della rotella o della tastiera. Solo allora scarica `scena.js` e Three.js. Dopo la carta partono la chiave e la bilancia, una alla volta, quando il browser non ha altro da fare (`requestIdleCallback`): ognuna apre un suo contesto WebGL, e così quel lavoro non capita mentre si scorre la pagina.
-- **Quanto costa:** Three.js (`three.module.js`) pesa 575 KB, circa 141 KB compressi, e si scarica una volta sola per tutte e tre le scene. Il nostro codice delle scene pesa in tutto circa 12 KB. Sul nostro computer, quando partono tutte e tre le scene, la pagina resta occupata per circa 0,2 secondi in tutto, divisi in due o tre momenti brevi (misurati 113 + 62 ms in una prova, 154 + 61 ms in un'altra). Quando la scena partiva subito al caricamento, Lighthouse misurava 1,3-1,5 secondi di pagina bloccata e un punteggio di prestazioni fra 0,70 e 0,77, sotto la soglia di 0,9.
+- **Quando partono:** il file piccolo `avvio.js` decide se e quando caricare le scene. Partono solo se lo schermo è largo, se c'è una vera scheda grafica (senza, il 3D lo farebbe il processore e la pagina diventerebbe lenta) e al primo movimento del mouse, della rotella o della tastiera. Solo allora scarica `scene.js`, il file con le tre scene e Three.js. Lo carica con un normale tag `<script>` e non come modulo JavaScript (`import`): i moduli il browser li blocca quando la pagina è aperta con un doppio clic sul file, e così le scene funzionano sia dal sito pubblicato sia dal computer. Dopo la carta partono la chiave e la bilancia, una alla volta, quando il browser non ha altro da fare (`requestIdleCallback`): ognuna apre un suo contesto WebGL, e così quel lavoro non capita mentre si scorre la pagina.
+- **Quanto costa:** `scene.js`, con dentro Three.js e le tre scene, pesa 586 KB, circa 146 KB compressi, e si scarica una volta sola. Il nostro codice delle scene ne occupa circa 12 KB. Sul nostro computer, quando partono tutte e tre le scene, la pagina resta occupata per circa 0,2 secondi in tutto, divisi in due o tre momenti brevi (misurati 113 + 62 ms in una prova, 154 + 61 ms in un'altra). Quando la scena partiva subito al caricamento, Lighthouse misurava 1,3-1,5 secondi di pagina bloccata e un punteggio di prestazioni fra 0,70 e 0,77, sotto la soglia di 0,9.
 - **Lighthouse non vede le scene:** non muove il mouse, quindi misura la pagina senza 3D. Lo diciamo apertamente: il punteggio 1,00 vale per la pagina com'è al primo caricamento. Sul computer di GitHub, che non ha una scheda grafica, le scene non partirebbero comunque.
-- **Senza le scene** (schermo stretto, niente scheda grafica, JavaScript spento, pagina aperta con un doppio clic sul file) il sito resta uguale, con la grafica fatta in CSS: il 3D è solo decorazione, i contenuti stanno tutti nell'HTML.
+- **Senza le scene** (schermo stretto, niente scheda grafica, JavaScript spento) il sito resta uguale, con la grafica fatta in CSS: il 3D è solo decorazione, i contenuti stanno tutti nell'HTML.
 
 #### Come si rigenera `site/js`
 
@@ -71,10 +71,11 @@ I file in `site/js` sono già pronti nel repository: la pipeline li copia così 
 
 ```
 npm install --no-save three@0.187.0
-npx rolldown@1.0.3 src/scena-3d/avvio.js -d site/js -f esm -p browser -m --entry-file-names "[name].js" --chunk-file-names "[name].js" --legal-comments inline
+npx rolldown@1.0.3 src/scena-3d/avvio.js -o site/js/avvio.js -f iife -p browser -m
+npx rolldown@1.0.3 src/scena-3d/scene.js -o site/js/scene.js -f iife -p browser -m --legal-comments inline
 ```
 
-Rolldown unisce il nostro codice e le parti di Three.js che usiamo, e li comprime. Noi abbiamo usato Rolldown 1.0.3, che avevamo già sul computer, con gli stessi argomenti: rigenerando i file, escono identici byte per byte a quelli del repository. La versione con `npm install` e `npx` qui sopra scarica gli stessi pacchetti da npm e non l'abbiamo eseguita così. `avvio.js` resta piccolo e carica le scene e Three.js solo quando servono; Three.js finisce in un file a parte (`three.module.js`), usato da tutte e tre le scene. La cartella `node_modules` non va nel repository.
+Rolldown unisce il nostro codice e le parti di Three.js che usiamo, e li comprime. Noi abbiamo usato Rolldown 1.0.3, che avevamo già sul computer, con gli stessi argomenti: rigenerando i file, escono identici byte per byte a quelli del repository. La versione con `npm install` e `npx` qui sopra scarica gli stessi pacchetti da npm e non l'abbiamo eseguita così. `avvio.js` resta piccolo e carica `scene.js` solo quando serve. Il formato `iife` produce script normali e non moduli, così il sito funziona anche aprendo il file con un doppio clic. La cartella `node_modules` non va nel repository.
 
 ### Il confronto
 
@@ -111,6 +112,7 @@ Abbiamo discusso con Claude un punto alla volta, partendo dai cinque punti della
 | Scena 3D al primo movimento del mouse | Così il caricamento resta veloce e Lighthouse resta sopra 0,9 | Proposta di Claude, dopo le misure |
 | Altre scene 3D nelle sezioni | Una chiave in "Cosa sono" e una bilancia in "Pro e contro" | Noi; i soggetti sono proposta di Claude |
 | Bilancia in equilibrio a riposo | Il sito mostra pro e contro con lo stesso peso: la bilancia non deve pendere da sola | Proposta di Claude |
+| Script normali invece di moduli JavaScript | Il sito si apre dal computer, anche con un doppio clic sul file: da un file locale il browser blocca i moduli, e le scene 3D non partivano | Noi (segnalazione di Guidi); soluzione di Claude |
 | Lighthouse con impostazioni da computer | Coerente con il sito pensato per il PC | Proposta di Claude |
 | Soglie Lighthouse a 0,9 | Alte ma raggiungibili, dopo una misura di 1,00 in locale | Proposta di Claude, da confermare da noi |
 
@@ -151,7 +153,7 @@ Ogni comando termina con un codice di uscita: 0 significa che è andato bene, qu
 | 4 | Link rotti, `lychee` | controlli-sorgente | Visita ogni link della pagina. Una fonte che non risponde toglie credibilità al sito | Aggiunto un link a un file che non esiste | esce con 2, blocca (provato offline, vedi sotto) |
 | 5 | Peso delle immagini, `find -size +500k` | controlli-sorgente | Cerca immagini png, jpg, jpeg e webp sopra i 500 KB. Un'immagine pesante rallenta la pagina. `find` conta in blocchi da 1024 byte | Aggiunto un file `.png` da 600 KB | esce con 1, elenca il file |
 | 2 | Data e commit nel footer, `sed` | build | `sed` sostituisce `__DATA__` e `__COMMIT__` con la data (fuso Europe/Rome) e i primi sette caratteri del commit. Poi un `grep` verifica che nessun segnaposto sia rimasto, così il passo blocca anche quando `sed` non fa il suo lavoro | Cambiato il segnaposto cercato da `sed` (`__DATE__` al posto di `__DATA__`) | esce con 1, blocca |
-| 6 | Minificazione, `html-minifier-terser` | build | Copia il sito in `dist/` e toglie spazi e commenti dall'HTML. Poi `test -s` verifica che `dist/index.html` esista e non sia vuoto. Sul nostro sito l'HTML passa da 13.444 a 11.581 byte. CSS e JavaScript vengono copiati così come sono | Svuotato `site/index.html`, quindi `dist/index.html` esce vuoto | esce con 1, blocca |
+| 6 | Minificazione, `html-minifier-terser` | build | Copia il sito in `dist/` e toglie spazi e commenti dall'HTML. Poi `test -s` verifica che `dist/index.html` esista e non sia vuoto. Sul nostro sito l'HTML passa da 13.436 a 11.581 byte. CSS e JavaScript vengono copiati così come sono | Svuotato `site/index.html`, quindi `dist/index.html` esce vuoto | esce con 1, blocca |
 | 7 | Accessibilità, `pa11y-ci` | qualita | Apre il sito costruito in Chrome e applica le regole WCAG 2 livello AA (contrasto, etichette, struttura) | Testo grigio chiaro su fondo bianco | esce con 2, contrasto 1,52:1 invece di 4,5:1 |
 | 8 | Punteggio Lighthouse, `@lhci/cli` | qualita | Misura prestazioni, accessibilità e SEO del sito costruito, in tre esecuzioni, e pretende almeno 0,9 su ognuna. Usa le impostazioni da computer (`preset: desktop`), perché il sito è pensato per il PC. Sul sito vero in locale ha misurato 1,00 su tutte e tre, senza le scene 3D, che partono solo al primo movimento del mouse: la soglia lascia margine per le oscillazioni del computer di GitHub | Tolti titolo e descrizione della pagina | esce con 1, SEO 0,82 |
 
@@ -209,6 +211,7 @@ La versione a due job (`verifica` e `deploy`), con gli stessi otto controlli, è
 21. "togli la sottolineatura e lascia il colore giallo per ora"
 22. "perche non ci sono elementi in 3D fatti con js o con gli altri enti?"
 23. "Sì, aggiungili"
+24. "quello che tu devi capire è che questo sito viene aperto da un pc e non da un telefono, quindi tutte quelle animazioni non si vedono da pc"
 
 ## Fonti consultate
 

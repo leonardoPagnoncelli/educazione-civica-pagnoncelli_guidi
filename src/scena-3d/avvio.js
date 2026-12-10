@@ -3,6 +3,8 @@
 // Questo file è piccolo e parte subito. Decide SE caricare le scene 3D e QUANDO:
 // Three.js pesa, quindi lo scarichiamo solo se serve, dopo il resto della pagina
 // e al primo segno di vita del visitatore (mouse, rotella o tastiera).
+// Le scene stanno in scene.js e le carichiamo con un normale tag <script>, non con import():
+// i moduli JavaScript il browser li blocca se la pagina è aperta con un doppio clic sul file.
 // Accendere la grafica 3D blocca la pagina per qualche centinaio di millisecondi:
 // farlo mentre il visitatore muove il mouse non ferma né lo scorrimento né i clic.
 // Se le scene non partono, il sito resta uguale, con la grafica fatta in CSS.
@@ -48,8 +50,8 @@ function alPrimoSegnale(fai) {
 //    Ognuna apre un suo contesto WebGL, che costa qualche decina di millisecondi:
 //    così quel lavoro non capita mentre il visitatore scorre la pagina.
 const ALTRE_SCENE = [
-  [".tela-chiave", () => import("./chiave.js")],
-  [".tela-bilancia", () => import("./bilancia.js")],
+  [".tela-chiave", "avviaChiave"],
+  [".tela-bilancia", "avviaBilancia"],
 ];
 
 const quandoLibero = () => new Promise((fatto) => {
@@ -57,21 +59,34 @@ const quandoLibero = () => new Promise((fatto) => {
   else setTimeout(fatto, 300);
 });
 
+// 6. scene.js sta nella stessa cartella di questo file. L'indirizzo lo leggiamo adesso,
+//    perché document.currentScript esiste solo mentre questo file viene eseguito.
+const indirizzoScene = document.currentScript ? new URL("scene.js", document.currentScript.src).href : "js/scene.js";
+
+function caricaScene() {
+  return new Promise((fatto, errore) => {
+    const script = document.createElement("script");
+    script.src = indirizzoScene;
+    script.onload = () => fatto(window.scene3D);
+    script.onerror = errore;
+    document.head.appendChild(script);
+  });
+}
+
 if (tela && schermoLargo) {
   alPrimoSegnale(async () => {
     const gl = contestoGrafico();
     if (!gl) return;
     const movimento = !menoMovimento;
-    // import() scarica il file della scena (con Three.js) solo in questo momento.
-    const { avviaScena } = await import("./scena.js");
-    await avviaScena(tela, gl, { movimento });
+    // Il file delle scene (con Three.js) si scarica solo in questo momento.
+    const scene = await caricaScene();
+    await scene.avviaScena(tela, gl, { movimento });
 
-    for (const [selettore, carica] of ALTRE_SCENE) {
+    for (const [selettore, funzione] of ALTRE_SCENE) {
       const altraTela = document.querySelector(selettore);
       if (!altraTela) continue;
       await quandoLibero();
-      const { avvia } = await carica();
-      await avvia(altraTela, { movimento });
+      await scene[funzione](altraTela, { movimento });
     }
   });
 }
