@@ -4,9 +4,9 @@ Progetto di Educazione Civica e TPSIT. Il sito spiega SPID e CIE a chi usa i soc
 
 - **Autori:** Marco Guidi, Leonardo Pagnoncelli e il signor Claude Code (l'intelligenza artificiale: cosa ha fatto è spiegato nella sezione sull'uso dell'IA).
 - **Repository:** https://github.com/leonardoPagnoncelli/educazione-civica-pagnoncelli_guidi
-- **Sito pubblicato:** https://leonardopagnoncelli.github.io/educazione-civica-pagnoncelli_guidi/ (compare dopo il primo deploy riuscito)
+- **Sito pubblicato:** https://leonardopagnoncelli.github.io/educazione-civica-pagnoncelli_guidi/ (online dall'11-12-2026)
 
-**Stato del lavoro al 10-12-2026:** sito e pipeline sono scritti. Tutti gli otto controlli sono stati provati fuori da GitHub, sia nel caso che passa sia nel caso che blocca. Una revisione ha poi corretto due dati del sito (la norma sui social, non ancora legge, e i prezzi dello SPID) e alcuni punti della pipeline. Dopo la revisione la grafica è stata rifatta, pensata per il computer, con tre scene 3D fatte con Three.js: una carta d'identità in apertura, una chiave in "Cosa sono" e una bilancia in "Pro e contro". Sul nostro computer passano tutti i controlli che si possono eseguire qui, e Lighthouse misura 1,00 su prestazioni, accessibilità e SEO. Al primo run su GitHub i controlli sono passati tutti. Manca il primo deploy, che richiede di attivare GitHub Pages (sezione sulla pipeline).
+**Stato del lavoro all'11-12-2026:** sito e pipeline sono scritti. Tutti gli otto controlli sono stati provati fuori da GitHub, sia nel caso che passa sia nel caso che blocca. Una revisione ha poi corretto due dati del sito (la norma sui social, non ancora legge, e i prezzi dello SPID) e alcuni punti della pipeline. Dopo la revisione la grafica è stata rifatta, pensata per il computer, con tre scene 3D fatte con Three.js: una carta d'identità in apertura, una chiave in "Cosa sono" e una bilancia in "Pro e contro". Sul nostro computer passano tutti i controlli che si possono eseguire qui, e Lighthouse misura 1,00 su prestazioni, accessibilità e SEO. Su GitHub i controlli passano tutti e, dopo l'attivazione di GitHub Pages, il sito è pubblicato (sezione sulla pipeline).
 
 ## Target e messaggio chiave
 
@@ -168,9 +168,9 @@ Il primo run su GitHub (10-12-2026) ha provato quello che fuori da GitHub non si
 - `controlli-sorgente`, `build` e `qualita` sono passati. Le azioni di GitHub (`checkout`, `setup-node`, `upload-artifact`, `download-artifact`, `lychee-action`) funzionano;
 - `lychee` ha controllato 22 link: i 14 esterni e i file e le ancore interne. 21 sono a posto, nessun errore. Uno non è controllabile per natura (`data:,`, l'icona vuota della scheda) e viene saltato. Nella configurazione accettiamo anche le risposte 403 e 429, perché alcuni siti istituzionali rispondono così ai programmi anche quando la pagina esiste. Un link morto risponde 404 o non risponde, e quello fallisce;
 - `pa11y-ci` e Lighthouse sono passati anche sul computer di GitHub, con le soglie di 0,9;
-- `deploy` è fallito perché non trovava il pacchetto per Pages (vedi "Perché quattro job"). Dopo la correzione resta da vedere il primo deploy riuscito, che richiede l'impostazione qui sotto.
+- `deploy` è fallito perché non trovava il pacchetto per Pages (vedi "Perché quattro job").
 
-Per pubblicare serve una sola impostazione a mano: nel repository, **Settings, Pages, Build and deployment, Source: GitHub Actions**. Può farla solo il proprietario del repository (Leonardo). Finché non è fatta, i controlli girano ma il job `deploy` fallisce.
+Per pubblicare serve una sola impostazione a mano: nel repository, **Settings, Pages, Build and deployment, Source: GitHub Actions**. Può farla solo il proprietario del repository (Leonardo). Per questo i run dal 2 al 5 sono falliti tutti nello stesso punto: i tre job di controllo passavano, ma `deploy` riceveva da GitHub l'errore `HttpError: Not Found` (404), con l'indicazione "Ensure GitHub Pages has been enabled", perché Pages non era ancora attivo. L'11-12-2026 Leonardo ha attivato Pages e ha rilanciato a mano la pipeline (run 6) sullo stesso commit del run 5: questa volta il deploy è riuscito e il sito è online. Da allora ogni push su `main` che passa i controlli si pubblica da solo. La causa l'ha cercata Codex, un altro assistente di IA, leggendo i log dei run; Claude ha verificato le impostazioni di Pages e il sito pubblicato.
 
 ### Ripiego
 
@@ -178,7 +178,7 @@ La versione a due job (`verifica` e `deploy`), con gli stessi otto controlli, è
 
 ## Uso dell'intelligenza artificiale
 
-- **Strumento:** Claude (Anthropic, modello Opus 5.5) nell'app Claude per computer. In una seconda sessione, Claude Code nella stessa app, con lo stesso modello.
+- **Strumento:** Claude (Anthropic, modello Opus 5.5) nell'app Claude per computer. In una seconda sessione, Claude Code nella stessa app, con lo stesso modello. Per cercare il motivo dei deploy falliti abbiamo usato anche Codex (OpenAI), chiamato da Claude Code: ha letto i log dei run senza modificare niente.
 - **Cosa ha fatto Claude:** ha guidato il brainstorming con una domanda alla volta, ha cercato e letto le fonti sul web, ha proposto struttura, tono e organizzazione della pipeline, ha scritto i testi, il codice del sito (HTML e CSS), la pipeline e i file di configurazione, ha disegnato la schermata d'iscrizione e ha provato i controlli nel suo ambiente di lavoro.
 - **Revisione (seconda sessione):** Claude Code ha riletto tutto il lavoro e ricontrollato le fonti. Ha trovato una frase che dava per legge una norma non ancora approvata, un prezzo dello SPID non più aggiornato, la versione di Node non fissata nella pipeline e alcune incoerenze fra i documenti, e le ha corrette.
 - **Grafica e 3D (seconda sessione):** su nostra richiesta Claude Code ha rifatto la grafica, ridisegnato la schermata d'iscrizione e scritto la scena 3D con Three.js. Ha misurato quanto rallentava la pagina e, visto che Lighthouse scendeva sotto 0,9, ha spostato l'avvio della scena al primo movimento del mouse. Poi, su nostra richiesta, ha aggiunto la chiave e la bilancia 3D e ha misurato di nuovo.
@@ -212,6 +212,7 @@ La versione a due job (`verifica` e `deploy`), con gli stessi otto controlli, è
 22. "perche non ci sono elementi in 3D fatti con js o con gli altri enti?"
 23. "Sì, aggiungili"
 24. "quello che tu devi capire è che questo sito viene aperto da un pc e non da un telefono, quindi tutte quelle animazioni non si vedono da pc"
+25. "perche la prima va e le altre no? collegati con codex e fallo lavorare sulla ricerca del motivo, tu invece lavora su come risolvere quel motivo"
 
 ## Fonti consultate
 
@@ -240,5 +241,5 @@ Le fonti con il segno (sito) compaiono anche come link nella pagina.
 - **Decreto-legge 190/2026.** Il sito dice che al 10 dicembre 2026 è all'esame della Camera. Dal 9 dicembre il testo è nell'Aula della Camera, poi passa al Senato, e va convertito entro il 21 dicembre. La frase quindi diventerà vecchia prima della presentazione: da rileggere sulla pagina della Camera il giorno prima e da aggiornare, anche il condizionale se il testo diventa legge.
 - **Costi dei gestori.** PMI.it, aggiornato al 26 novembre 2026, elenca sei gestori senza canone (Sielte, Lepida, EtnaID, Intesi Group, ID InfoCamere, TIM ID) e cinque a pagamento da 5,98 a 12,19 euro l'anno (Aruba, InfoCert, Poste, Register.it, Namirial). TeamSystem esce dallo SPID il 17 dicembre 2026. I prezzi cambiano spesso: da rileggere sul listino.
 - **Pagina della rivista dell'Università di Milano.** Si apre da browser, ma ai programmi mostra una pagina anti-bot con risposta 200. Quindi `lychee` la dà per buona anche senza vedere l'articolo. Da rileggere a mano la frase sull'età dichiarata.
-- **Run su GitHub.** Al primo run `lychee` e Lighthouse sono passati. Se in un run successivo i punteggi oscillano troppo, la soglia si abbassa in `lighthouserc.json` e si annota qui il motivo. Dopo l'attivazione di Pages, controllare che il sito pubblicato si apra.
+- **Run su GitHub.** Al primo run `lychee` e Lighthouse sono passati. Se in un run successivo i punteggi oscillano troppo, la soglia si abbassa in `lighthouserc.json` e si annota qui il motivo. Il sito pubblicato si apre dall'11-12-2026.
 - **Scene 3D sul computer della presentazione.** Partono al primo movimento del mouse e solo con una scheda grafica e uno schermo largo. Da provare prima sul computer della scuola: se le scene non compaiono, il sito resta completo senza.

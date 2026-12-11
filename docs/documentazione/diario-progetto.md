@@ -1,6 +1,6 @@
 # Diario del progetto: sito sull'identità digitale
 
-Appunti di lavoro per il README. Ultimo aggiornamento: 10-12-2026, sera (fase 5, ritocchi grafici e altre scene 3D).
+Appunti di lavoro per il README. Ultimo aggiornamento: 11-12-2026 (fase 5, ritocchi grafici e altre scene 3D; sito pubblicato).
 Regola del diario: ogni decisione indica chi l'ha presa (Guidi o proposta di Claude approvata da Guidi), perché la valutazione guarda le scelte dello studente.
 
 ## Strumenti di IA usati
@@ -10,6 +10,7 @@ Regola del diario: ogni decisione indica chi l'ha presa (Guidi o proposta di Cla
 - Fase 3: Claude Code, nella stessa app e con lo stesso modello, per la revisione di tutto il lavoro e le correzioni.
 - Fase 4: Claude Code, stessa sessione, per la nuova grafica, la scena 3D con Three.js, i controlli rieseguiti e il push.
 - Fase 5: Claude Code, stessa sessione, per i ritocchi grafici chiesti da Guidi e due nuove scene 3D.
+- 11-12-2026: Codex (OpenAI), chiamato da Claude Code su richiesta di Guidi, per cercare nei log il motivo dei deploy falliti. Solo lettura, nessun file modificato.
 
 ## Prompt principali di Guidi
 
@@ -190,11 +191,10 @@ Punto di attenzione: le fonti divergono sulle soglie d'età e la legge è in con
 - Scelte di Claude: le due scene stanno sopra spazi già vuoti, quindi senza 3D la pagina resta identica; partono dopo la carta, una alla volta, quando il browser è libero; Three.js è in un file comune alle tre scene. Prima versione della chiave scartata da Claude perché le tessere che giravano coprivano la chiave.
 - Misure: prima del primo movimento del mouse il browser scarica solo `avvio.js`. Con tutte e tre le scene la pagina resta occupata per circa 0,2 secondi in tutto, in due o tre momenti brevi. Lighthouse resta a 1,00 su prestazioni, accessibilità e SEO; `pa11y-ci` 0 errori.
 - Segnalazione di Guidi: dal suo PC le animazioni non si vedono. Causa trovata da Claude: il sito, non ancora pubblicato, si apre con un doppio clic sul file, e da un file locale Edge e Chrome bloccano i moduli JavaScript (provato: "Failed to fetch dynamically imported module"). Le animazioni di Windows sono attive e lo schermo è abbastanza largo, quindi non erano la causa. Correzione: `avvio.js` e `scene.js` (Three.js più le tre scene) sono ora script normali, e `scene.js` si carica con un tag `<script>` al primo movimento del mouse. Provato: dal file entrambi gli script si caricano senza errori; nel browser le tre scene partono.
+- 11-12-2026: Pagnoncelli attiva Pages e rilancia a mano la pipeline (run 6), che pubblica il sito. Domanda di Guidi: perché il run 6 passa e i precedenti no. Su richiesta di Guidi, Codex cerca il motivo nei log: il run 1 falliva per il pacchetto non trovato (issue 451), i run dal 2 al 5 per `HttpError: Not Found`, perché Pages non era ancora attivo. Il run 6 usa lo stesso commit del run 5: cambiava solo l'impostazione. Claude verifica che Pages usi GitHub Actions, che il sito risponda, e fa un push di prova per controllare la pubblicazione automatica.
 
 ## Prossimi passi
 
-1. Pagnoncelli attiva Pages con sorgente GitHub Actions (Settings, Pages).
-2. Dopo l'attivazione di Pages: controllare che il deploy riesca e che il sito pubblicato si apra.
-3. Provare le scene 3D sul computer della presentazione.
-4. Rileggere a mano la pagina dell'Università di Milano e lo stato del decreto 190/2026 il giorno prima della presentazione.
-5. Studiare la spiegazione riga per riga della pipeline e della scena 3D, perché la traccia permette domande orali.
+1. Provare le scene 3D sul computer della presentazione.
+2. Rileggere a mano la pagina dell'Università di Milano e lo stato del decreto 190/2026 il giorno prima della presentazione.
+3. Studiare la spiegazione riga per riga della pipeline e della scena 3D, perché la traccia permette domande orali.
