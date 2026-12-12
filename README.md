@@ -170,7 +170,7 @@ Il primo run su GitHub (10-12-2026) ha provato quello che fuori da GitHub non si
 - `pa11y-ci` e Lighthouse sono passati anche sul computer di GitHub, con le soglie di 0,9;
 - `deploy` è fallito perché non trovava il pacchetto per Pages (vedi "Perché quattro job").
 
-Per pubblicare serve una sola impostazione a mano: nel repository, **Settings, Pages, Build and deployment, Source: GitHub Actions**. Può farla solo il proprietario del repository (Leonardo). Per questo i run dal 2 al 5 sono falliti tutti nello stesso punto: i tre job di controllo passavano, ma `deploy` riceveva da GitHub l'errore `HttpError: Not Found` (404), con l'indicazione "Ensure GitHub Pages has been enabled", perché Pages non era ancora attivo. L'11-12-2026 Leonardo ha attivato Pages e ha rilanciato a mano la pipeline (run 6) sullo stesso commit del run 5: questa volta il deploy è riuscito e il sito è online. Da allora ogni push su `main` che passa i controlli si pubblica da solo. La causa l'ha cercata Codex, un altro assistente di IA, leggendo i log dei run; Claude ha verificato le impostazioni di Pages e il sito pubblicato.
+Per pubblicare serve una sola impostazione a mano: nel repository, **Settings, Pages, Build and deployment, Source: GitHub Actions**. Può farla solo il proprietario del repository (Leonardo). Per questo i run dal 2 al 5 sono falliti tutti nello stesso punto: i tre job di controllo passavano, ma `deploy` riceveva da GitHub l'errore `HttpError: Not Found` (404), con l'indicazione "Ensure GitHub Pages has been enabled", perché Pages non era ancora attivo. L'11-12-2026 Leonardo ha attivato Pages e ha rilanciato a mano la pipeline (run 6) sullo stesso commit del run 5: questa volta il deploy è riuscito e il sito è online. Da allora ogni push su `main` che passa i controlli si pubblica da solo. Il 12-12-2026 abbiamo rilanciato i run dal 1 al 5, uno alla volta e in ordine: con Pages attivo sono passati tutti. Su GitHub restano visibili anche i primi tentativi falliti, con i loro log. Ogni run rilanciato ripubblica il suo commit, quindi alla fine abbiamo ripubblicato l'ultima versione con un nuovo push. La causa l'ha cercata Codex, un altro assistente di IA, leggendo i log dei run; Claude ha verificato le impostazioni di Pages e il sito pubblicato.
 
 ### Ripiego
 
@@ -213,6 +213,7 @@ La versione a due job (`verifica` e `deploy`), con gli stessi otto controlli, è
 23. "Sì, aggiungili"
 24. "quello che tu devi capire è che questo sito viene aperto da un pc e non da un telefono, quindi tutte quelle animazioni non si vedono da pc"
 25. "perche la prima va e le altre no? collegati con codex e fallo lavorare sulla ricerca del motivo, tu invece lavora su come risolvere quel motivo"
+26. "non c'è modo di sistemarli?" (riferito ai run rimasti rossi)
 
 ## Fonti consultate
 
