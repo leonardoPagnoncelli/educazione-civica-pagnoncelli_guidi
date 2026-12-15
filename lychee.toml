@@ -5,9 +5,11 @@
 # anche quando la pagina esiste. Un link morto risponde 404 o non risponde: quello fallisce.
 accept = ["200..=299", "403", "429"]
 
-# Un sito lento non deve far fallire il controllo al primo tentativo.
+# Un sito fermo per un momento non deve far fallire il controllo: dopo il primo tentativo
+# riprova fino a 5 volte, aspettando 5, 10, 20, 40 e 80 secondi (l'attesa raddoppia sempre).
+# Riprova solo i guasti momentanei: un link morto (404) fallisce subito e blocca.
 timeout = 30
-max_retries = 3
+max_retries = 5
 retry_wait_time = 5
 
 # Alcuni siti rifiutano i programmi: ci presentiamo come un browser normale.
