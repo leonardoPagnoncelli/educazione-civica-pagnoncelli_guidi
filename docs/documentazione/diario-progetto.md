@@ -207,6 +207,7 @@ Punto di attenzione: le fonti divergono sulle soglie d'età e la legge è in con
   - tolta la frase sull'app IO dai 14 anni: le domande frequenti ufficiali chiedono ancora la maggiore età.
 - Scelte di Claude: la trama delle carte d'identità come sfondo; la tessera da completare con le risposte giuste; il menu che sparisce mentre si scende, perché a Guidi non piacciono i riquadri che coprono il testo; data e commit in un tag invisibile, per tenere il controllo 2 della traccia dopo aver tolto il piè di pagina.
 - Errori trovati con le prove e corretti: lo sfondo era coperto dal colore della pagina; il "1998" risultava trasparente per il controllo di accessibilità mentre le cifre giravano; sul telefono la luce della porta copriva il pulsante "Chiudi"; a 320 pixel il menu usciva dallo schermo. ChatGPT ha trovato anche doppi clic sulle porte, Esc durante l'apertura del pop-up e testi dei pop-up irraggiungibili senza JavaScript.
+- Run 9: il controllo 4 ha bloccato il deploy, perché il certificato di `helpdesk.spid.gov.it` non passa la verifica di `lychee`. Claude ha sostituito la fonte con le domande frequenti di AgID, che dicono la stessa cosa, e ha precisato la frase sul livello 3.
 - Non provato: un telefono vero, Safari e Firefox.
 
 ## Prossimi passi
