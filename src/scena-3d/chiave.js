@@ -1,109 +1,109 @@
-// Scena 3D della sezione "Cosa sono": una sola chiave apre molte porte.
+// Scena 3D della sezione "Una chiave, quattro porte".
 //
-// In alto, quattro tessere: le "porte" che la frase della sezione nomina (sanità, INPS, scuola, siti aderenti).
-// Sotto, una chiave blu punta a turno verso ognuna e la porta indicata si illumina di giallo.
+// Le porte sono bottoni veri della pagina (porte.js), così si usano anche con la tastiera e dal telefono.
+// Qui c'è solo la chiave: quando si clicca una porta vola sotto quella porta, punta in alto e gira.
+// Finché nessuno sceglie, passa piano da una porta all'altra.
 
 import {
   BoxGeometry,
   CylinderGeometry,
-  ExtrudeGeometry,
   Group,
   Mesh,
-  MeshBasicMaterial,
   MeshPhysicalMaterial,
   MeshStandardMaterial,
-  PlaneGeometry,
-  ShapeGeometry,
   TorusGeometry,
 } from "three";
-import { avviaPiccolaScena, CARATTERE, rettangoloArrotondato, texture } from "./piccola-scena.js";
+import { avviaPiccolaScena } from "./piccola-scena.js";
 
-const PORTE = ["Sanità", "INPS", "Scuola", "Siti aderenti"];
-const PORTE_X = [-2.55, -0.85, 0.85, 2.55]; // posizione orizzontale di ogni tessera
-const PORTE_Y = 0.62; // le tessere stanno in alto
-const CHIAVE_Y = -0.95; // la testa della chiave sta in basso, al centro
-const SECONDI_PER_PORTA = 2.2;
+const POSIZIONI = [-0.375, -0.125, 0.125, 0.375]; // centro delle quattro porte nella fila, da -0.5 a 0.5
+const SECONDI_PER_PORTA = 2.6;
+const DURATA_GIRO = 0.65; // come l'attesa in porte.js prima che la porta si apra
 
 export function avvia(tela, opzioni) {
   return avviaPiccolaScena(tela, costruisci, opzioni);
 }
 
-function costruisci(scena) {
-  // Tutto sta in un gruppo, che si inclina un poco seguendo il mouse.
-  const insieme = new Group();
-  scena.add(insieme);
+function costruisci(scena, movimento) {
+  // "mira" sposta la chiave e la inclina; dentro, la chiave gira sul suo asse come in una serratura.
+  const mira = new Group();
+  const chiave = creaChiave();
+  chiave.scale.setScalar(0.62);
+  mira.add(chiave);
+  mira.position.y = -0.78;
+  scena.add(mira);
 
-  const tessere = PORTE.map((nome, i) => {
-    const tessera = creaTessera(nome);
-    tessera.position.set(PORTE_X[i], PORTE_Y, 0);
-    insieme.add(tessera);
-    return tessera;
+  // porte.js manda l'evento "porta" con la posizione della porta cliccata.
+  let scelta;
+  let inizioGiro = -10;
+  let adesso = 0;
+  window.addEventListener("porta", (e) => {
+    scelta = e.detail.scelta ? e.detail.x : null;
+    if (e.detail.scelta) inizioGiro = adesso;
   });
 
-  // "mira" ruota nel piano dello schermo, con il perno sulla testa della chiave, e la fa puntare
-  // verso una porta; dentro, la chiave gira anche sul suo asse, come quando la giri nella serratura.
-  const mira = new Group();
-  mira.position.y = CHIAVE_Y;
-  const chiave = creaChiave();
-  chiave.scale.setScalar(0.55);
-  mira.add(chiave);
-  insieme.add(mira);
+  let x;
 
-  let angolo = Math.PI / 2;
-  let versoY = 0;
-  let versoX = 0;
+  function aggiorna(t, puntatore, vista) {
+    if (scelta === undefined) {
+      const porta = document.querySelector(".porta[aria-expanded='true']");
+      const f = porta?.closest(".porte")?.getBoundingClientRect();
+      scelta = null;
+      if (f?.width) {
+        const p = porta.getBoundingClientRect();
+        scelta = (p.left + p.width / 2 - f.left) / f.width - 0.5;
+      }
+    }
+    if (!movimento) {
+      mira.position.x = (scelta ?? 0) * vista.larghezza;
+      mira.rotation.z = Math.PI / 2;
+      return;
+    }
+    adesso = t;
+    const turno = POSIZIONI[Math.floor(t / SECONDI_PER_PORTA) % POSIZIONI.length];
+    const obiettivo = (scelta === null ? turno : scelta) * vista.larghezza;
+    if (x === undefined) x = (scelta ?? 0) * vista.larghezza;
+    // Ogni fotogramma fa una piccola parte della strada: più svelta se la porta l'hai scelta tu.
+    const passo = scelta === null ? 0.04 : 0.14;
+    const distanza = obiettivo - x;
+    x += distanza * passo;
+    mira.position.x = x;
+    // Punta in alto, verso la porta, e si piega nella direzione in cui vola.
+    mira.rotation.z = Math.PI / 2 - distanza * 0.16;
+    mira.position.y = -0.78 + Math.sin(t * 1.4) * 0.05;
 
-  function aggiorna(t, puntatore) {
-    // Ogni 2,2 secondi la chiave passa alla porta successiva.
-    const scelta = Math.floor(t / SECONDI_PER_PORTA) % PORTE.length;
-    const obiettivo = Math.atan2(PORTE_Y - CHIAVE_Y, PORTE_X[scelta]);
-    // Ogni fotogramma la chiave fa il 6% della strada: movimento morbido.
-    angolo += (obiettivo - angolo) * 0.06;
-    mira.rotation.z = angolo;
-    chiave.rotation.x = Math.sin(t * 1.3) * 0.9;
-
-    // La porta indicata si accende (cornice gialla) e viene un po' in avanti.
-    tessere.forEach((tessera, i) => {
-      const accesa = i === scelta ? 1 : 0;
-      tessera.userData.luce += (accesa - tessera.userData.luce) * 0.08;
-      tessera.userData.cornice.material.opacity = tessera.userData.luce;
-      tessera.position.z = tessera.userData.luce * 0.35;
-      tessera.position.y = PORTE_Y + Math.sin(t * 0.9 + i) * 0.04;
-    });
-
-    // Il mouse inclina appena tutta la scena, per far vedere che è in 3D.
-    versoY += (puntatore.x * 0.35 - versoY) * 0.06;
-    versoX += (puntatore.y * 0.2 - versoX) * 0.06;
-    insieme.rotation.set(versoX, versoY, 0);
+    // Il giro nella serratura: mezzo giro in avanti, poi resta un dondolio leggero.
+    const giro = Math.min((t - inizioGiro) / DURATA_GIRO, 1);
+    const spinta = 1 - (1 - giro) ** 3;
+    chiave.rotation.x = (giro < 1 ? spinta * Math.PI * 2 : 0) + Math.sin(t * 1.1) * 0.45 + puntatore.x * 0.3;
   }
 
-  // Spazio da inquadrare: le quattro tessere in larghezza, tessere e chiave in altezza, con margine.
-  return { larghezza: PORTE_X[3] * 2 + 1.6, altezza: 2.75, aggiorna };
+  // Spazio da inquadrare: conta l'altezza, perché il canvas è molto largo.
+  return { larghezza: 2, altezza: 2.3, aggiorna, evento: "porta" };
 }
 
 // ---------- La chiave ----------
 
 function creaChiave() {
-  // Plastica blu lucida con uno strato trasparente sopra (clearcoat), come un portachiavi.
-  const blu = new MeshPhysicalMaterial({ color: 0x2448e0, metalness: 0.3, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.15 });
-  const giallo = new MeshStandardMaterial({ color: 0xffd43b, roughness: 0.4 });
+  // Metallo giallo lucido con uno strato trasparente sopra (clearcoat).
+  const oro = new MeshPhysicalMaterial({ color: 0xffc928, metalness: 0.35, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.15 });
+  const azzurro = new MeshStandardMaterial({ color: 0x4f74ff, roughness: 0.4 });
 
   const chiave = new Group();
 
-  // Testa: un anello, con dentro un disco giallo.
-  const testa = new Mesh(new TorusGeometry(0.52, 0.15, 20, 48), blu);
+  // Testa: un anello, con dentro un disco azzurro.
+  const testa = new Mesh(new TorusGeometry(0.52, 0.15, 20, 48), oro);
   testa.position.x = -1.3;
-  const disco = new Mesh(new CylinderGeometry(0.3, 0.3, 0.08, 40), giallo);
+  const disco = new Mesh(new CylinderGeometry(0.3, 0.3, 0.08, 40), azzurro);
   disco.rotation.x = Math.PI / 2;
   disco.position.x = -1.3;
 
   // Collare tra la testa e il gambo.
-  const collare = new Mesh(new TorusGeometry(0.15, 0.06, 12, 32), blu);
+  const collare = new Mesh(new TorusGeometry(0.15, 0.06, 12, 32), oro);
   collare.rotation.y = Math.PI / 2;
   collare.position.x = -0.68;
 
   // Gambo: un cilindro sdraiato lungo l'asse x.
-  const gambo = new Mesh(new CylinderGeometry(0.11, 0.11, 2.2, 24), blu);
+  const gambo = new Mesh(new CylinderGeometry(0.11, 0.11, 2.2, 24), oro);
   gambo.rotation.z = Math.PI / 2;
   gambo.position.x = 0.35;
 
@@ -111,7 +111,7 @@ function creaChiave() {
 
   // Denti: tre blocchetti di altezza diversa sotto la punta del gambo.
   [[0.95, 0.3], [1.2, 0.48], [1.42, 0.36]].forEach(([x, alto]) => {
-    const dente = new Mesh(new BoxGeometry(0.17, alto, 0.12), blu);
+    const dente = new Mesh(new BoxGeometry(0.17, alto, 0.12), oro);
     dente.position.set(x, -0.08 - alto / 2, 0);
     chiave.add(dente);
   });
@@ -122,61 +122,4 @@ function creaChiave() {
   const centrata = new Group();
   centrata.add(chiave);
   return centrata;
-}
-
-// ---------- Le tessere ("porte") ----------
-
-const TESSERA_L = 1.25;
-const TESSERA_A = 0.72;
-
-function creaTessera(nome) {
-  const tessera = new Group();
-
-  // Spessore della tessera: una forma arrotondata allungata in profondità.
-  const corpo = new Mesh(
-    new ExtrudeGeometry(rettangoloArrotondato(TESSERA_L, TESSERA_A, 0.12), { depth: 0.05, bevelEnabled: false }),
-    new MeshStandardMaterial({ color: 0x0e1424, roughness: 0.5 }),
-  );
-  corpo.position.z = -0.05;
-
-  // Faccia davanti: il disegno con la serratura e il nome del servizio.
-  const disegno = texture(520, 296, (g, l, a) => {
-    g.fillStyle = "#182139";
-    g.beginPath();
-    g.roundRect(0, 0, l, a, 48);
-    g.fill();
-    // Serratura gialla.
-    g.fillStyle = "#ffd43b";
-    g.beginPath();
-    g.arc(l / 2, 92, 30, 0, Math.PI * 2);
-    g.fill();
-    g.beginPath();
-    g.moveTo(l / 2 - 16, 100);
-    g.lineTo(l / 2 + 16, 100);
-    g.lineTo(l / 2 + 24, 160);
-    g.lineTo(l / 2 - 24, 160);
-    g.closePath();
-    g.fill();
-    // Nome del servizio.
-    g.fillStyle = "#f4f1ea";
-    g.font = `700 58px ${CARATTERE}`;
-    g.textAlign = "center";
-    g.fillText(nome, l / 2, 240);
-  });
-  const faccia = new Mesh(
-    new PlaneGeometry(TESSERA_L, TESSERA_A),
-    new MeshBasicMaterial({ map: disegno, transparent: true, alphaTest: 0.5 }),
-  );
-  faccia.position.z = 0.002;
-
-  // Cornice gialla dietro la tessera: invisibile, si accende quando la chiave punta qui.
-  const cornice = new Mesh(
-    new ShapeGeometry(rettangoloArrotondato(TESSERA_L + 0.14, TESSERA_A + 0.14, 0.18)),
-    new MeshBasicMaterial({ color: 0xffd43b, transparent: true, opacity: 0 }),
-  );
-  cornice.position.z = -0.06;
-
-  tessera.add(cornice, corpo, faccia);
-  tessera.userData = { luce: 0, cornice };
-  return tessera;
 }

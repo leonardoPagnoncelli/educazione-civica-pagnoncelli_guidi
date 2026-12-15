@@ -27,6 +27,7 @@ import {
   SRGBColorSpace,
   WebGLRenderer,
 } from "three";
+import { rettangoloArrotondato2D } from "./piccola-scena.js";
 
 // Misure della carta, in proporzione a una vera carta d'identità (85,6 x 54 mm).
 const LARGHEZZA = 3.37;
@@ -39,7 +40,7 @@ const MONO = 'ui-monospace, "Cascadia Code", Consolas, monospace';
 
 // Aspetta il prossimo fotogramma: dividiamo il lavoro in pezzi piccoli,
 // così la pagina non resta mai bloccata a lungo (lo misura Lighthouse, controllo 8).
-const prossimoFotogramma = () => new Promise((fatto) => requestAnimationFrame(() => fatto()));
+const prossimoFotogramma = () => new Promise((fatto) => requestAnimationFrame(fatto));
 
 export async function avviaScena(tela, gl, { movimento }) {
   const telefono = document.querySelector(".telefono");
@@ -108,7 +109,7 @@ export async function avviaScena(tela, gl, { movimento }) {
   // Posizione di riposo della carta, girata verso il centro della pagina.
   carta.rotation.set(0.22, -0.55, 0.12);
 
-  let visibile = true;
+  let visibile = false;
   let inCorso = false;
 
   function disegna(ora) {
@@ -140,6 +141,7 @@ export async function avviaScena(tela, gl, { movimento }) {
   // senza bloccare la pagina. Solo quando sono pronti iniziamo a disegnare:
   // per questo tutto quello che fa partire il disegno viene collegato dopo questa riga.
   await renderer.compileAsync(scena, camera);
+  disegna(await prossimoFotogramma());
 
   // Quando l'apertura esce dallo schermo smettiamo di disegnare: niente lavoro inutile.
   new IntersectionObserver(([voce]) => {
@@ -151,9 +153,6 @@ export async function avviaScena(tela, gl, { movimento }) {
     adatta();
     parti();
   });
-
-  parti();
-  tela.classList.add("pronta"); // il CSS fa comparire il canvas con una dissolvenza
 }
 
 // ---------- La carta ----------
@@ -265,7 +264,7 @@ function chip(g, x, y, l, a) {
   oro.addColorStop(1, "#b8963c");
   g.fillStyle = oro;
   g.beginPath();
-  g.roundRect(x, y, l, a, 30);
+  rettangoloArrotondato2D(g, x, y, l, a, 30);
   g.fill();
   g.strokeStyle = "rgba(90, 70, 20, 0.6)";
   g.lineWidth = 5;
@@ -286,7 +285,7 @@ function chip(g, x, y, l, a) {
 function sagoma(g, x, y, l, a) {
   g.save();
   g.beginPath();
-  g.roundRect(x, y, l, a, 36);
+  rettangoloArrotondato2D(g, x, y, l, a, 36);
   g.clip();
   const fondo = g.createLinearGradient(x, y, x, y + a);
   fondo.addColorStop(0, "#d3def0");
@@ -315,7 +314,7 @@ function campo(g, x, y, etichetta, valore) {
     // Al posto di nome e cognome, una barra: nessun dato inventato di una persona.
     g.fillStyle = "rgba(14, 20, 36, 0.16)";
     g.beginPath();
-    g.roundRect(x, y + 30, 560, 54, 27);
+    rettangoloArrotondato2D(g, x, y + 30, 560, 54, 27);
     g.fill();
   }
 }

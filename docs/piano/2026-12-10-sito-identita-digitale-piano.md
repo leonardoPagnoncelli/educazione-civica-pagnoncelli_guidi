@@ -24,7 +24,8 @@ Il piano è stato eseguito il 10-12-2026. Le caselle qui sotto non sono state sp
 - l'aspetto grafico non è stato approvato ed è stato rifatto, pensato per il computer invece che mobile first (scelta di Guidi);
 - su richiesta di Guidi il sito ha ora JavaScript: una scena 3D con Three.js che parte al primo movimento del mouse. Il vincolo "nessun JavaScript" qui sotto vale per il piano originale;
 - Lighthouse usa le impostazioni da computer e il controllo dei segnaposto guarda anche `src`.
-- il pacchetto per Pages si prepara alla fine del job `qualita` e non nel job `deploy`, che lo pubblica soltanto: al primo run su GitHub, prepararlo e pubblicarlo nello stesso job ha fatto fallire `deploy-pages`.
+- il pacchetto per Pages si prepara alla fine del job `qualita` e non nel job `deploy`, che lo pubblica soltanto: al primo run su GitHub, prepararlo e pubblicarlo nello stesso job ha fatto fallire `deploy-pages`;
+- il 15-12-2026 il sito è stato rifatto su richiesta di Guidi: di nuovo responsive, con sfondo animato, porte, pop-up e quiz. Il footer non c'è più: data e commit stanno in un tag `<meta>`.
 
 ## Vincoli globali
 

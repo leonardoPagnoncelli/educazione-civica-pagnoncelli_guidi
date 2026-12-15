@@ -68,13 +68,14 @@ jobs:
             exit 1
           fi
 
-      # Controllo 2: data e commit nel piè di pagina.
+      # Controllo 2: data e commit della versione pubblicata. Stanno in un tag <meta name="versione">
+      # in cima alla pagina: non si vedono, ma si leggono dal codice sorgente del sito online.
       # sed sostituisce i due segnaposto. Poi controllo che non ne sia rimasto nessuno.
-      - name: 2 Data e commit nel footer
+      - name: 2 Data e commit
         run: |
           sed -i "s/__DATA__/$(TZ=Europe/Rome date +%d-%m-%Y)/g; s/__COMMIT__/${GITHUB_SHA::7}/g" site/index.html
           if grep -qE "__DATA__|__COMMIT__" site/index.html; then
-            echo "I segnaposto del footer non sono stati sostituiti."
+            echo "I segnaposto di data e commit non sono stati sostituiti."
             exit 1
           fi
 

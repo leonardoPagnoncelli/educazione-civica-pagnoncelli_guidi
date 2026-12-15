@@ -2,6 +2,8 @@
 
 Data: 10-12-2026. Stato: approvato da Guidi il 10-12-2026 con "partiamo con la creazione del sito". I testi del sito seguono poi le correzioni descritte nelle fasi 2 e 3 del diario-progetto.md.
 
+Aggiornamento del 15-12-2026: su richiesta di Guidi il sito è stato rifatto (fase 6 del diario). È responsive, ha un solo sfondo animato, porte, pop-up e un quiz, e non ha più il piè di pagina. La struttura di oggi è descritta nel README; qui resta il progetto iniziale.
+
 ## Intento e perché
 
 Consegna di Educazione Civica e TPSIT. Guidi costruisce un sito che convince un ragazzo di 15-16 anni che l'identità digitale (SPID e CIE) è un modo migliore di provare l'età online rispetto alla data dichiarata da soli. Il sito si pubblica su GitHub Pages tramite una pipeline GitHub Actions con otto controlli prima del deploy.
@@ -79,7 +81,7 @@ Ordine dei job: `controlli-sorgente` e `build` partono insieme. `qualita` aspett
 | 3 | Validazione HTML | controlli-sorgente | `html-validate` | l'HTML ha errori |
 | 4 | Link rotti | controlli-sorgente | `lychee` | un link non risponde |
 | 5 | Peso immagini | controlli-sorgente | `find -size +500k` su jpg, png | un'immagine supera 500 KB |
-| 2 | Data e commit nel footer | build | `sed` su `__DATA__` e `__COMMIT__` | il segnaposto manca dopo la sostituzione |
+| 2 | Data e commit (nel footer fino al 15-12-2026, ora in un tag `<meta>`) | build | `sed` su `__DATA__` e `__COMMIT__` | il segnaposto manca dopo la sostituzione |
 | 6 | Minificazione | build | `html-minifier-terser` verso `dist/` | il comando fallisce |
 | 7 | Accessibilità | qualita | `pa11y-ci` su `dist/` | un errore di accessibilità |
 | 8 | Lighthouse | qualita | `@lhci/cli autorun` su `dist/` | un punteggio sotto soglia |
@@ -95,7 +97,8 @@ Link e configurazione sono lasciati al costruttore: file di configurazione per `
 ```
 .github/workflows/pages.yml
 site/index.html, site/style.css, site/img/*.png
-site/js/         (scene 3D compresse, con Three.js)
+site/js/         (JavaScript compresso: interfaccia e scene 3D con Three.js)
+src/interfaccia/ (codice leggibile di sfondo, porte, pop-up, bilance e quiz)
 src/scena-3d/    (codice leggibile delle scene 3D)
 dist/            (generata dalla pipeline, non versionata)
 README.md

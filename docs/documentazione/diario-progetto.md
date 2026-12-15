@@ -1,6 +1,6 @@
 # Diario del progetto: sito sull'identità digitale
 
-Appunti di lavoro per il README. Ultimo aggiornamento: 11-12-2026 (fase 5, ritocchi grafici e altre scene 3D; sito pubblicato).
+Appunti di lavoro per il README. Ultimo aggiornamento: 15-12-2026 (fase 6, nuova versione del sito).
 Regola del diario: ogni decisione indica chi l'ha presa (Guidi o proposta di Claude approvata da Guidi), perché la valutazione guarda le scelte dello studente.
 
 ## Strumenti di IA usati
@@ -11,6 +11,7 @@ Regola del diario: ogni decisione indica chi l'ha presa (Guidi o proposta di Cla
 - Fase 4: Claude Code, stessa sessione, per la nuova grafica, la scena 3D con Three.js, i controlli rieseguiti e il push.
 - Fase 5: Claude Code, stessa sessione, per i ritocchi grafici chiesti da Guidi e due nuove scene 3D.
 - 11-12-2026: Codex (OpenAI), chiamato da Claude Code su richiesta di Guidi, per cercare nei log il motivo dei deploy falliti. Solo lettura, nessun file modificato.
+- Fase 6 (15-12-2026): Claude Code e ChatGPT (modello gpt-6.2-sol, usato con Codex), insieme, su richiesta di Guidi.
 
 ## Prompt principali di Guidi
 
@@ -194,8 +195,22 @@ Punto di attenzione: le fonti divergono sulle soglie d'età e la legge è in con
 - 11-12-2026: Pagnoncelli attiva Pages e rilancia a mano la pipeline (run 6), che pubblica il sito. Domanda di Guidi: perché il run 6 passa e i precedenti no. Su richiesta di Guidi, Codex cerca il motivo nei log: il run 1 falliva per il pacchetto non trovato (issue 451), i run dal 2 al 5 per `HttpError: Not Found`, perché Pages non era ancora attivo. Il run 6 usa lo stesso commit del run 5: cambiava solo l'impostazione. Claude verifica che Pages usi GitHub Actions, che il sito risponda, e fa un push di prova per controllare la pubblicazione automatica: il run 7 pubblica il sito da solo.
 - 12-12-2026: i run 1-5 restano rossi nello storico. Domanda di Guidi: "non c'è modo di sistemarli?". Claude li rilancia uno alla volta e in ordine (ogni rilancio ripubblica il suo commit): passano tutti e cinque. Poi un nuovo push rimette online l'ultima versione.
 
+## Fase 6: nuova versione del sito (15-12-2026)
+
+- Richiesta di Guidi, in otto punti, da fare insieme a ChatGPT: sito responsive; pro e contro animati; animazioni in tutto il sito; un unico sfondo animato al posto di uno per sezione; porte da cliccare con un riquadro su cosa si può fare ("sembra tutto troppo basilare"); carte SPID e CIE che si aprono in un pop-up quasi a pagina intera; un finale divertente, magari un quiz, perché la chiusura blu era piatta; via la descrizione in fondo con data e commit.
+- Altre indicazioni di Guidi: ChatGPT con il modello gpt-6.2-sol e ragionamento alto, massimo quando corregge errori; controllare i consumi di Claude e di ChatGPT.
+- Chi ha fatto cosa: ChatGPT ha cercato i fatti con le fonti, proposto cinque domande e i profili del quiz, scritto lo sfondo, riletto il codice e corretto sette difetti nel JavaScript. Claude ha progettato la pagina, scritto HTML, CSS, porte, pop-up, bilance e motore del quiz, adattato le scene 3D, controllato i fatti sulle fonti e provato tutto.
+- Errori trovati nei contenuti e corretti:
+  - il sito diceva che a 15 anni si possono usare INPS, Fascicolo sanitario e punti della patente. L'INPS non accetta credenziali intestate a minorenni, nel Fascicolo entra il genitore, per i punti della patente l'accesso con lo SPID per minori non è confermato. Ora ogni porta dice chi la apre;
+  - la CIE di un minorenne vale online solo per i servizi delle scuole;
+  - il decreto-legge 190/2026 non è più alla Camera: approvato il 10 dicembre, ora è al Senato;
+  - tolta la frase sull'app IO dai 14 anni: le domande frequenti ufficiali chiedono ancora la maggiore età.
+- Scelte di Claude: la trama delle carte d'identità come sfondo; la tessera da completare con le risposte giuste; il menu che sparisce mentre si scende, perché a Guidi non piacciono i riquadri che coprono il testo; data e commit in un tag invisibile, per tenere il controllo 2 della traccia dopo aver tolto il piè di pagina.
+- Errori trovati con le prove e corretti: lo sfondo era coperto dal colore della pagina; il "1998" risultava trasparente per il controllo di accessibilità mentre le cifre giravano; sul telefono la luce della porta copriva il pulsante "Chiudi"; a 320 pixel il menu usciva dallo schermo. ChatGPT ha trovato anche doppi clic sulle porte, Esc durante l'apertura del pop-up e testi dei pop-up irraggiungibili senza JavaScript.
+- Non provato: un telefono vero, Safari e Firefox.
+
 ## Prossimi passi
 
-1. Provare le scene 3D sul computer della presentazione.
+1. Provare il sito sul computer della presentazione e su un telefono vero.
 2. Rileggere a mano la pagina dell'Università di Milano e lo stato del decreto 190/2026 il giorno prima della presentazione.
-3. Studiare la spiegazione riga per riga della pipeline e della scena 3D, perché la traccia permette domande orali.
+3. Studiare la spiegazione riga per riga della pipeline e il codice in `src/`, perché la traccia permette domande orali.
