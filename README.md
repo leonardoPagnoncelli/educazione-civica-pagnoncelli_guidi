@@ -2,7 +2,7 @@
 
 Progetto di Educazione Civica e TPSIT. Il sito spiega SPID e CIE a chi usa i social ogni giorno e si pubblica su GitHub Pages con una pipeline GitHub Actions. La pipeline fa otto controlli prima del deploy e blocca la pubblicazione se uno fallisce.
 
-- **Autori:** Marco Guidi, Leonardo Pagnoncelli e il signor Claude Code (l'intelligenza artificiale: cosa ha fatto è spiegato nella sezione sull'uso dell'IA).
+- **Autori:** Marco Guidi, Leonardo Pagnoncelli, il signor Claude Code, modello opus 5.5 & Fable 5.1 e il signor chatgpt codex con il modello 6.3 Astra (l'intelligenza artificiale: cosa ha fatto è spiegato nella sezione sull'uso dell'IA).
 - **Repository:** https://github.com/leonardoPagnoncelli/educazione-civica-pagnoncelli_guidi
 - **Sito pubblicato:** https://leonardopagnoncelli.github.io/educazione-civica-pagnoncelli_guidi/ (online dall'11-12-2026)
 
