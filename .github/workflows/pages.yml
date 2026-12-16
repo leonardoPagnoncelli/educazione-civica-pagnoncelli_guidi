@@ -91,7 +91,7 @@ jobs:
       - name: 2 Data e commit
         run: |
           sed -i "s/__DATA__/$(TZ=Europe/Rome date +%d-%m-%Y)/g; s/__COMMIT__/${GITHUB_SHA::7}/g" site/index.html
-          exit 1
+          
           if grep -qE "__DATA__|__COMMIT__" site/index.html; then
             echo "I segnaposto di data e commit non sono stati sostituiti."
             exit 1
