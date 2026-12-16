@@ -90,7 +90,7 @@ jobs:
       # sed sostituisce i due segnaposto. Poi controllo che non ne sia rimasto nessuno.
       - name: 2 Data e commit
         run: |
-          sed -i "s/__DATE__/$(TZ=Europe/Rome date +%d-%m-%Y)/g; s/__COMMIT__/${GITHUB_SHA::7}/g" site/index.html
+          sed -i "s/__DATA__/$(TZ=Europe/Rome date +%d-%m-%Y)/g; s/__COMMIT__/${GITHUB_SHA::7}/g" site/index.html
           
           if grep -qE "__DATA__|__COMMIT__" site/index.html; then
             echo "I segnaposto di data e commit non sono stati sostituiti."
