@@ -736,4 +736,3 @@ mark[data-cifre]::after { content: attr(data-cifre); position: absolute; inset: 
   *, *::before, *::after, *::backdrop { animation: none !important; transition: none !important; }
   .telefono img, .carta { transform: none; }
 }
-main p {color: #555; }
