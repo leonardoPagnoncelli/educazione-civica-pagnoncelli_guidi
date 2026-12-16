@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Una data falsa basta per entrare. SPID e CIE provano l'età davvero</title>
+  <meta name="description" content="Sui social basta scrivere una data di nascita falsa. Scopri cosa sono SPID e CIE, quali porte aprono a 15-16 anni, i pro, i contro e un quiz.">
+  <!-- Data e commit li scrive la pipeline (controllo 2). Non si vedono nella pagina. -->
+  <meta name="versione" content="Pubblicata il __DATA__ dal commit __COMMIT__">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
+  <canvas class="sfondo" aria-hidden="true"></canvas>
+
+  <nav class="barra" aria-label="Sezioni della pagina">
+    <ul>
+      <li><a href="#cosa-sono">Cosa sono</a></li>
+      <li><a href="#porte">Porte</a></li>
+      <li><a href="#come-si-usano">Come si fa</a></li>
+      <li><a href="#confronto">Pro e contro</a></li>
+      <li><a href="#quiz">Quiz</a></li>
+    </ul>
+  </nav>
+
+  <header class="apertura" id="apertura">
+    <canvas class="scena-3d" aria-hidden="true"></canvas>
+    <div class="colonna">
+      <div class="apertura-testo">
+        <p class="materia">Educazione civica: SPID e CIE</p>
+        <h1>Hai 15 anni. Scrivi <mark class="anno">1998</mark> e, per un social, sei un adulto.</h1>
+        <p class="grande">Nessun documento, spesso nessun controllo. In Parlamento si discute di cambiarlo. Riguarda proprio la tua età.</p>
+        <p class="tesi">L'identità digitale è il modo per provare l'età davvero, e puoi prepararti da ora.</p>
+        <p class="nota">
+          Il decreto-legge 190/2026 è stato approvato dalla Camera il 10 dicembre 2026 ed è in discussione al Senato. Va convertito entro il 21 dicembre. L'articolo 7-bis fisserebbe a 15 anni l'età per aprire da soli un account social, a 13 con un account collegato a un genitore, e obbligherebbe i social a verificare l'età. Al 15 dicembre non è ancora legge.
+          Fonti:
+          <a href="https://riviste.unimi.it/index.php/sociologiadeldiritto/article/download/30050/24911/88167">Università di Milano sull'età dichiarata</a>,
+          <a href="https://www.senato.it/lavori/assemblea/ordine-del-giorno">Senato, ordine del giorno</a>,
+          <a href="https://www.edotto.com/articolo/decreto-cortei-si-della-camera-limiti-ai-social-per-i-minori-e-pene-piu-severe">Edotto sul testo della Camera</a>,
+          <a href="https://www.byte.it/decreto-cortei-la-camera-vieta-i-social-ai-minori-di-13-anni-ma-la-norma-resta-congelata-per-mesi/">Byte sulle scadenze</a>.
+        </p>
+      </div>
+      <div class="telefono">
+        <img src="img/schermata-iscrizione.png" width="320" height="400" fetchpriority="high"
+             alt="Schermata di iscrizione di un social inventato. Nel campo data di nascita c'è scritto 12 marzo 1998 e sotto compare «Età accettata». Il pulsante Continua è attivo e nessun documento è richiesto.">
+        <p class="adesivo" aria-hidden="true">Età non verificata</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenuto">
+
+    <section class="sezione" id="cosa-sono" aria-labelledby="t-cosa-sono">
+      <div class="colonna">
+        <div class="testa">
+          <h2 id="t-cosa-sono">Due modi per dire «sono io»</h2>
+          <p class="grande">Pensa alla carta d'identità, ma per internet. Provi chi sei senza caricare la foto del documento su ogni sito.</p>
+        </div>
+        <div class="carte">
+          <article class="carta carta-spid">
+            <div class="carta-testa">
+              <svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12.5 12H22M18 12v3.5M21 12v2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span class="carta-tipo">Solo digitale</span>
+            </div>
+            <h3>SPID</h3>
+            <p>La tua identità digitale, data da un gestore autorizzato. Non esiste in forma fisica.</p>
+            <button class="bottone apri" type="button" data-popup="popup-spid" aria-haspopup="dialog">Scopri SPID <svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </article>
+          <article class="carta carta-cie">
+            <div class="carta-testa">
+              <span class="chip" aria-hidden="true"></span>
+              <span class="carta-tipo">Documento fisico</span>
+            </div>
+            <h3>CIE</h3>
+            <p>La carta d'identità elettronica: ha un chip e un PIN. È il documento vero, che vale anche online.</p>
+            <button class="bottone apri" type="button" data-popup="popup-cie" aria-haspopup="dialog">Scopri la CIE <svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sezione" id="porte" aria-labelledby="t-porte">
+      <div class="colonna">
+        <div class="testa">
+          <h2 id="t-porte">Una chiave, quattro porte</h2>
+          <p class="grande">Servizi pubblici e siti privati, senza ricordare mille password. Scegli una porta e guarda cosa c'è dietro.
+            <span class="fonte">Fonte: <a href="https://focus.namirial.com/it/differenza-tra-spid-e-carta-di-dentita-elettronica/">Namirial, differenza tra SPID e CIE</a>.</span></p>
+        </div>
+        <div class="porte">
+          <button class="porta porta-sanita" type="button" aria-expanded="false" aria-controls="stanza-sanita">
+            <span class="vano"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 56S7 41 7 23a13 13 0 0 1 25-5 13 13 0 0 1 25 5c0 18-25 33-25 33Z"/><path d="M14 30h9l4-8 7 16 4-8h12"/></svg></span>
+            <span class="anta">
+              <span class="vetro"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 56S7 41 7 23a13 13 0 0 1 25-5 13 13 0 0 1 25 5c0 18-25 33-25 33Z"/><path d="M14 30h9l4-8 7 16 4-8h12"/></svg></span>
+              <svg class="serratura" viewBox="0 0 24 34" aria-hidden="true"><rect width="24" height="34" rx="7" fill="currentColor"/><path class="toppa" d="M12 7a5 5 0 0 0-2.4 9.4L8 26h8l-1.6-9.6A5 5 0 0 0 12 7Z" fill="#0e1424"/></svg>
+              <span class="targa">Sanità</span>
+              <span class="invito">Apri</span>
+            </span>
+          </button>
+          <button class="porta porta-inps" type="button" aria-expanded="false" aria-controls="stanza-inps">
+            <span class="vano"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6h26l12 12v40H14Z"/><path d="M40 6v12h12M23 30h20M23 39h20M23 48h12"/></svg></span>
+            <span class="anta">
+              <span class="vetro"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6h26l12 12v40H14Z"/><path d="M40 6v12h12M23 30h20M23 39h20M23 48h12"/></svg></span>
+              <svg class="serratura" viewBox="0 0 24 34" aria-hidden="true"><rect width="24" height="34" rx="7" fill="currentColor"/><path class="toppa" d="M12 7a5 5 0 0 0-2.4 9.4L8 26h8l-1.6-9.6A5 5 0 0 0 12 7Z" fill="#0e1424"/></svg>
+              <span class="targa">INPS</span>
+              <span class="invito">Apri</span>
+            </span>
+          </button>
+          <button class="porta porta-scuola" type="button" aria-expanded="false" aria-controls="stanza-scuola">
+            <span class="vano"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 24 32 11l28 13-28 13Z"/><path d="M16 30v14c8 8 24 8 32 0V30M60 24v16"/></svg></span>
+            <span class="anta">
+              <span class="vetro"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 24 32 11l28 13-28 13Z"/><path d="M16 30v14c8 8 24 8 32 0V30M60 24v16"/></svg></span>
+              <svg class="serratura" viewBox="0 0 24 34" aria-hidden="true"><rect width="24" height="34" rx="7" fill="currentColor"/><path class="toppa" d="M12 7a5 5 0 0 0-2.4 9.4L8 26h8l-1.6-9.6A5 5 0 0 0 12 7Z" fill="#0e1424"/></svg>
+              <span class="targa">Scuola</span>
+              <span class="invito">Apri</span>
+            </span>
+          </button>
+          <button class="porta porta-privati" type="button" aria-expanded="false" aria-controls="stanza-privati">
+            <span class="vano"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 22h44l-4 36H14Z"/><path d="M22 28V17a10 10 0 0 1 20 0v11"/></svg></span>
+            <span class="anta">
+              <span class="vetro"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 22h44l-4 36H14Z"/><path d="M22 28V17a10 10 0 0 1 20 0v11"/></svg></span>
+              <svg class="serratura" viewBox="0 0 24 34" aria-hidden="true"><rect width="24" height="34" rx="7" fill="currentColor"/><path class="toppa" d="M12 7a5 5 0 0 0-2.4 9.4L8 26h8l-1.6-9.6A5 5 0 0 0 12 7Z" fill="#0e1424"/></svg>
+              <span class="targa">Siti aderenti</span>
+              <span class="invito">Apri</span>
+            </span>
+          </button>
+        </div>
+        <canvas class="tela-chiave" aria-hidden="true"></canvas>
+        <div class="stanza porta-sanita" id="stanza-sanita">
+          <div class="stanza-testa">
+            <h3>Fascicolo sanitario elettronico</h3>
+            <button class="chiudi" type="button">Chiudi</button>
+          </div>
+          <div class="stanza-corpo">
+          <ul class="cose">
+            <li>Leggi i referti di visite ed esami.</li><li>Ritrova le ricette.</li><li>Guarda la tua storia clinica in un posto solo.</li>
+          </ul>
+          <div class="eta">A 15-16 anni <b>Apre un genitore</b><p>Con le sue credenziali. A 18 anni l'accesso passa a te in automatico.</p></div>
+          </div>
+          <p class="fonte">Fonti: <a href="https://www.regione.toscana.it/-/domande-frequenti-faq">Regione Toscana, domande sul Fascicolo</a>, <a href="https://www.gazzettaufficiale.it/eli/gu/2023/10/24/249/sg/pdf">decreto sul Fascicolo, articolo 11</a>.</p>
+        </div>
+        <div class="stanza porta-inps" id="stanza-inps">
+          <div class="stanza-testa">
+            <h3>INPS</h3>
+            <button class="chiudi" type="button">Chiudi</button>
+          </div>
+          <div class="stanza-corpo">
+          <ul class="cose">
+            <li>Segui a che punto è una domanda.</li><li>Controlla i contributi dei tuoi primi lavori.</li><li>Scarica la Certificazione Unica, se l'INPS l'ha emessa per te.</li>
+          </ul>
+          <div class="eta">A 15-16 anni <b>Apre un genitore</b><p>Da solo non entri: l'INPS non accetta SPID e CIE intestati a un minorenne. Un genitore può registrare una delega ed entrare per te.</p></div>
+          </div>
+          <p class="fonte">Fonti: <a href="https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.delega-dell-identit-digitale-per-accedere-ai-servizi-online.html">INPS, delega dell'identità digitale</a>, <a href="https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.stato-di-una-pratica-o-di-una-domanda.html">INPS, stato di una pratica</a>.</p>
+        </div>
+        <div class="stanza porta-scuola" id="stanza-scuola">
+          <div class="stanza-testa">
+            <h3>Scuola: la piattaforma Unica</h3>
+            <button class="chiudi" type="button">Chiudi</button>
+          </div>
+          <div class="stanza-corpo">
+          <ul class="cose">
+            <li>Carica il tuo capolavoro nell'E-Portfolio.</li><li>Rileggi il tuo percorso di studi.</li><li>Valuta le competenze che hai costruito.</li>
+          </ul>
+          <div class="eta">A 15-16 anni <b>Apri tu</b><p>Entri da solo, sia con lo SPID per minori sia con la CIE.</p></div>
+          </div>
+          <p class="fonte">Fonti: <a href="https://unica.istruzione.gov.it/portale/it/home">Unica, Ministero dell'Istruzione</a>, <a href="https://www.cartaidentita.interno.gov.it/assistenza/">Ministero dell'Interno, CIE per minorenni</a>.</p>
+        </div>
+        <div class="stanza porta-privati" id="stanza-privati">
+          <div class="stanza-testa">
+            <h3>Siti privati che accettano SPID o CIE</h3>
+            <button class="chiudi" type="button">Chiudi</button>
+          </div>
+          <div class="stanza-corpo">
+          <ul class="cose">
+            <li>Attiva una casella di posta certificata.</li><li>Fatti riconoscere per attivare una SIM.</li><li>Richiedi una firma digitale.</li>
+          </ul>
+          <div class="eta">A 15-16 anni <b>Dipende dal sito</b><p>Con SPID entri solo dove accettano la tua età. Due esempi: CoopVoce per la SIM e InfoCert per la firma chiedono 18 anni. Con la CIE, da minorenne, entri solo nei servizi delle scuole.</p></div>
+          </div>
+          <p class="fonte">Fonti: <a href="https://www.agid.gov.it/it/piattaforme/spid.html">AgID, SPID per minori</a>, <a href="https://www.namirial.it/pec-gratuita-spidmail/">Namirial</a>, <a href="https://www.coopvoce.it/portale/assistenza/tutte-le-faq.html">CoopVoce</a>, <a href="https://help.infocert.it/home/faq/quali-sono-i-requisiti-per-ottenere-un-certificato-digitale">InfoCert</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sezione" id="come-si-usano" aria-labelledby="t-come">
+      <div class="colonna">
+        <div class="testa">
+          <h2 id="t-come">Lo SPID a 15-16 anni si fa in due</h2>
+          <p class="grande">Da solo non puoi: si chiede con un genitore. Ecco chi fa cosa.
+            <span class="fonte">Fonti: <a href="https://www.agid.gov.it/sites/agid/files/2024-06/linee_guida_operative_fruizione_spid_minori_0.pdf">linee guida AgID sullo SPID per minori</a>, <a href="https://www.pmi.it/card/spid-per-i-minori-come-attivarlo-e-a-cosa-serve">PMI.it</a>.</span></p>
+        </div>
+        <ol class="passi">
+          <li class="genitore"><div><b class="chi">Il genitore</b><p>Ha già lo SPID? Se no, parte da lì. Controllate che il suo gestore offra lo SPID per minori: si chiede allo stesso gestore.</p></div></li>
+          <li class="genitore"><div><b class="chi">Il genitore</b><p>Avvia la richiesta e inserisce i tuoi dati.</p></div></li>
+          <li class="genitore"><div><b class="chi">Il genitore</b><p>Riceve dal gestore un codice di verifica e te lo dice di persona, senza ripassare dal gestore.</p></div></li>
+          <li class="tu"><div><b class="chi">Tu</b><p>Completi i tuoi passaggi. Hai più di 14 anni, quindi il consenso ai dati lo dai tu.</p></div></li>
+          <li class="insieme"><div><b class="chi">Tu e il genitore</b><p>Fatto. Il genitore resta collegato alla tua identità: può sospenderla o revocarla. Se un servizio lo richiede, riceve una notifica e decide se autorizzarti.</p></div></li>
+        </ol>
+
+        <div class="schede">
+          <article class="scheda">
+            <h3>Quanto costa</h3>
+            <div class="gestori" aria-hidden="true"><span style="--n:0"></span><span style="--n:1"></span><span style="--n:2"></span><span style="--n:3"></span><span style="--n:4"></span><span style="--n:5"></span><span style="--n:6" class="paga"></span><span style="--n:7" class="paga"></span><span style="--n:8" class="paga"></span><span style="--n:9" class="paga"></span><span style="--n:10" class="paga"></span></div>
+            <p>Su undici gestori, sei non chiedono canone. Gli altri cinque chiedono da 5,98 a 12,19 euro l'anno.</p>
+            <p class="fonte">Fonte: <a href="https://www.pmi.it/pubblica-amministrazione/servizi-online/472501/spid-gratis-e-a-pagamento-prezzi-degli-operatori-a-confronto.html">PMI.it sui prezzi 2026</a>.</p>
+          </article>
+          <article class="scheda">
+            <h3>Due casi da conoscere</h3>
+            <p>Poste chiede 6 euro l'anno dal secondo anno, ma i minorenni non pagano: l'esenzione finisce a 18 anni.</p>
+            <p>Con Aruba, se il genitore non rinnova, si perde anche lo SPID del figlio.</p>
+            <p class="fonte">Fonti: <a href="https://www.poste.it/posteid/posteid-costi-del-servizio">Poste Italiane</a>, <a href="https://www.pmi.it/pubblica-amministrazione/servizi-online/472501/spid-gratis-e-a-pagamento-prezzi-degli-operatori-a-confronto.html">PMI.it</a>.</p>
+          </article>
+          <aside class="scheda allarme" aria-labelledby="t-attenzione">
+            <h3 id="t-attenzione">Chi prova a rubarti la chiave</h3>
+            <ul class="pericoli">
+              <li><p class="fonte esempio">Esempio di SMS falso:</p><p class="sms">Il tuo SPID è sospeso! Accedi subito da qui: <u>sp1d-verifica.example</u></p>
+                SMS e mail finti che chiedono le tue credenziali. Il CERT-AgID segnala campagne di phishing contro chi usa SPID.
+                <span class="fonte"><a href="https://www.cybersecurity360.it/nuove-minacce/allarme-truffe-nuove-campagne-di-phishing-spid-analisi-delle-tecniche-e-dei-rischi/">Cybersecurity360</a></span></li>
+              <li><b class="chi">Il «doppio SPID»</b> Qualcuno apre un'identità a tuo nome con documenti rubati.
+                <span class="fonte"><a href="https://www.altroconsumo.it/soldi/truffe/news/truffa-doppio-spid">Altroconsumo</a></span></li>
+              <li><b class="chi">Una sola chiave</b> Apre tutto, anche per chi la trova. Le credenziali restano tue e basta.</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="sezione" id="confronto" aria-labelledby="t-confronto">
+      <div class="colonna">
+        <div class="testa">
+          <h2 id="t-confronto">Pro e contro, li pesi tu</h2>
+          <p class="grande">Tre vantaggi e tre dubbi. Metti sulla bilancia quelli che per te contano.</p>
+        </div>
+        <div class="coppia">
+          <article class="lato pro">
+            <p class="etichetta">Pro</p>
+            <h3>Una chiave, molti servizi</h3>
+            <p>Un solo accesso per sanità, INPS, scuola e siti aderenti. Meno password da ricordare.</p>
+            <button class="pesa" type="button" aria-pressed="false" aria-label="Per me pesa: Una chiave, molti servizi">Per me pesa</button>
+          </article>
+          <svg class="bilancina" viewBox="0 0 120 112" aria-hidden="true" fill="none" stroke-linecap="round">
+            <path d="M60 22V100M38 102H82" stroke="#ffd43b" stroke-width="5"/>
+            <g class="dondola"><g class="giogo">
+              <path d="M16 22H104" stroke="#ffd43b" stroke-width="5"/>
+              <g class="piatto-pro"><path d="M16 24 4 62M16 24 28 62" stroke="#b7c0d8" stroke-width="1.5"/><path d="M1 62H31A15 13 0 0 1 1 62Z" fill="#52d69b"/></g>
+              <g class="piatto-contro"><path d="M104 24 92 62M104 24 116 62" stroke="#b7c0d8" stroke-width="1.5"/><path d="M89 62H119A15 13 0 0 1 89 62Z" fill="#ffb066"/></g>
+            </g></g>
+            <circle cx="60" cy="20" r="7" fill="#ffd43b"/>
+          </svg>
+          <article class="lato contro">
+            <p class="etichetta">Contro</p>
+            <h3>Il canone dipende dal gestore</h3>
+            <p>Sei gestori non chiedono canone, cinque chiedono da 5,98 a 12,19 euro l'anno. Con Poste da minorenne non paghi, ma a 18 anni l'esenzione finisce.</p>
+            <button class="pesa" type="button" aria-pressed="false" aria-label="Per me pesa: Il canone dipende dal gestore">Per me pesa</button>
+          </article>
+        </div>
+        <div class="coppia">
+          <article class="lato pro">
+            <p class="etichetta">Pro</p>
+            <h3>Far rispettare i limiti d'età</h3>
+            <p>Una data scritta a mano si falsifica in un secondo. L'identità digitale lega l'età a un documento, e il testo in discussione al Senato obbligherebbe i social a verificarla.</p>
+            <button class="pesa" type="button" aria-pressed="false" aria-label="Per me pesa: Far rispettare i limiti d'età">Per me pesa</button>
+          </article>
+          <svg class="bilancina" viewBox="0 0 120 112" aria-hidden="true" fill="none" stroke-linecap="round">
+            <path d="M60 22V100M38 102H82" stroke="#ffd43b" stroke-width="5"/>
+            <g class="dondola"><g class="giogo">
+              <path d="M16 22H104" stroke="#ffd43b" stroke-width="5"/>
+              <g class="piatto-pro"><path d="M16 24 4 62M16 24 28 62" stroke="#b7c0d8" stroke-width="1.5"/><path d="M1 62H31A15 13 0 0 1 1 62Z" fill="#52d69b"/></g>
+              <g class="piatto-contro"><path d="M104 24 92 62M104 24 116 62" stroke="#b7c0d8" stroke-width="1.5"/><path d="M89 62H119A15 13 0 0 1 89 62Z" fill="#ffb066"/></g>
+            </g></g>
+            <circle cx="60" cy="20" r="7" fill="#ffd43b"/>
+          </svg>
+          <article class="lato contro">
+            <p class="etichetta">Contro</p>
+            <h3>Sotto i 18 anni servono i genitori</h3>
+            <p>Lo SPID per minori si chiede con un genitore che ha già lo SPID presso lo stesso gestore. Il genitore può sospenderlo o revocarlo, e alcune porte le apre solo lui.</p>
+            <button class="pesa" type="button" aria-pressed="false" aria-label="Per me pesa: Sotto i 18 anni servono i genitori">Per me pesa</button>
+          </article>
+        </div>
+        <div class="coppia">
+          <article class="lato pro">
+            <p class="etichetta">Pro</p>
+            <h3>Provare l'età senza dire chi sei</h3>
+            <p>Le regole AGCOM del 2025 per i siti per adulti chiedono il «doppio anonimato»: chi verifica l'età non sa per quale sito, e il sito sa solo che sei maggiorenne. L'app europea annunciata il 15 aprile 2026 punta allo stesso risultato.</p>
+            <button class="pesa" type="button" aria-pressed="false" aria-label="Per me pesa: Provare l'età senza dire chi sei">Per me pesa</button>
+          </article>
+          <svg class="bilancina" viewBox="0 0 120 112" aria-hidden="true" fill="none" stroke-linecap="round">
+            <path d="M60 22V100M38 102H82" stroke="#ffd43b" stroke-width="5"/>
+            <g class="dondola"><g class="giogo">
+              <path d="M16 22H104" stroke="#ffd43b" stroke-width="5"/>
+              <g class="piatto-pro"><path d="M16 24 4 62M16 24 28 62" stroke="#b7c0d8" stroke-width="1.5"/><path d="M1 62H31A15 13 0 0 1 1 62Z" fill="#52d69b"/></g>
+              <g class="piatto-contro"><path d="M104 24 92 62M104 24 116 62" stroke="#b7c0d8" stroke-width="1.5"/><path d="M89 62H119A15 13 0 0 1 89 62Z" fill="#ffb066"/></g>
+            </g></g>
+            <circle cx="60" cy="20" r="7" fill="#ffd43b"/>
+          </svg>
+          <article class="lato contro">
+            <p class="etichetta">Contro</p>
+            <h3>Proteggere i minori o identificare tutti?</h3>
+            <p>Per provare l'età bisogna verificare chiunque, anche gli adulti. Secondo l'allegato B della delibera AGCOM 96/25/CONS, lo SPID di oggi non rispetta del tutto il doppio anonimato: il gestore può sapere quale sito visiti.</p>
+            <button class="pesa" type="button" aria-pressed="false" aria-label="Per me pesa: Proteggere i minori o identificare tutti?">Per me pesa</button>
+          </article>
+        </div>
+        <div class="verdetto">
+          <div>
+            <h3>La tua bilancia</h3>
+            <div class="conti"><span class="p"><b class="conto-pro">0</b> pro</span><span class="c"><b class="conto-contro">0</b> contro</span></div>
+            <p class="verdetto-frase" aria-live="polite">Per ora è in equilibrio. Scegli gli argomenti che per te contano di più.</p>
+            <button class="bottone leggero azzera" type="button" hidden>Svuota i piatti</button>
+          </div>
+          <div class="pesata">
+            <canvas class="tela-bilancia" aria-hidden="true"></canvas>
+            <svg class="bilancina" viewBox="0 0 120 112" aria-hidden="true" fill="none" stroke-linecap="round">
+            <path d="M60 22V100M38 102H82" stroke="#ffd43b" stroke-width="5"/>
+            <g class="dondola"><g class="giogo">
+              <path d="M16 22H104" stroke="#ffd43b" stroke-width="5"/>
+              <g class="piatto-pro"><path d="M16 24 4 62M16 24 28 62" stroke="#b7c0d8" stroke-width="1.5"/><path d="M1 62H31A15 13 0 0 1 1 62Z" fill="#52d69b"/></g>
+              <g class="piatto-contro"><path d="M104 24 92 62M104 24 116 62" stroke="#b7c0d8" stroke-width="1.5"/><path d="M89 62H119A15 13 0 0 1 89 62Z" fill="#ffb066"/></g>
+            </g></g>
+            <circle cx="60" cy="20" r="7" fill="#ffd43b"/>
+          </svg>
+          </div>
+        </div>
+        <p class="fonte">Fonti: <a href="https://www.agcom.it/sites/default/files/media/allegato/2025/Allegato%20B%20-%20delibera%2096-25-CONS.pdf">AGCOM, delibera 96/25/CONS, allegato B</a>,
+          <a href="https://www.open.online/2026/04/15/verifica-eta-minori-app-ue-von-der-leyen/">Open sull'app europea</a>,
+          <a href="https://www.agendadigitale.eu/sicurezza/proteggere-i-minori-o-identificare-tutti-il-dilemma-delleta-digitale/">Agenda Digitale sul dilemma dell'età digitale</a>.</p>
+      </div>
+    </section>
+
+    <section class="sezione" id="quiz" aria-labelledby="t-quiz">
+      <div class="colonna">
+        <div class="testa">
+          <h2 id="t-quiz">Completa la tessera</h2>
+          <p class="grande">Sei domande. Ogni risposta giusta aggiunge un pezzo alla tessera.</p>
+        </div>
+        <div class="gioco">
+          <div class="quiz"><p>Per giocare serve JavaScript. Le risposte, comunque, sono tutte in questa pagina.</p></div>
+          <div class="fianco">
+            <div class="tessera" aria-hidden="true">
+              <div class="tessera-fascia">Tessera di chi ne sa</div>
+              <div class="pezzo p-chip"><span class="chip"></span></div>
+              <div class="pezzo p-foto"><svg viewBox="0 0 78 100"><path fill="#bfd0ea" d="M0 0h78v100H0z"/><circle cx="39" cy="40" r="17" fill="#2f55ee"/><path d="M7 100a32 34 0 0 1 64 0Z" fill="#2f55ee"/><path d="M32 43q7 7 14 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="33" cy="36" r="2.4" fill="#fff"/><circle cx="45" cy="36" r="2.4" fill="#fff"/></svg></div>
+              <div class="pezzo p-nome"><span>Proprio tu</span></div>
+              <div class="pezzo p-firma"><span>Firmato, io</span></div>
+              <div class="pezzo p-ologramma"><span></span></div>
+              <div class="pezzo p-timbro"><span>Età vera</span></div>
+            </div>
+            <p class="punti" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="saluto">
+          <h2>Parlane con i tuoi genitori</h2>
+          <p class="grande">Lo SPID per minori si chiede insieme a loro. Se il decreto diventa legge, come i social verificheranno l'età lo deciderà l'AGCOM: tu intanto sei già pronto.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <dialog class="popup popup-spid" id="popup-spid" aria-labelledby="t-popup-spid">
+    <button class="chiudi" type="button">Chiudi</button>
+    <h2 id="t-popup-spid">SPID</h2>
+    <p class="grande">L'identità che entra nei siti al posto tuo. Te la dà un gestore riconosciuto dallo Stato.</p>
+    <div class="popup-corpo">
+      <div>
+        <h3>Come entri in un sito</h3>
+        <ol class="entrata">
+          <li><span>Scegli «Entra con SPID» e poi il tuo gestore.</span></li><li><span>Metti le credenziali e conferma, per esempio nell'app.</span></li><li><span>Guarda quali dati chiede il sito. Se autorizzi, sei dentro.</span></li>
+        </ol>
+      </div>
+      <div>
+        <h3>Cosa serve per averlo</h3>
+        <p>Un documento italiano valido, la tessera sanitaria o il codice fiscale, un'email e un cellulare. Poi il gestore verifica che sei tu.</p>
+      </div>
+      <div class="evidenza"><h3>A 15-16 anni</h3><p>La richiesta parte da un genitore, dal suo gestore, se offre lo SPID per minori. Un tuo cellulare non è obbligatorio.</p></div>
+      <div class="largo">
+        <h3>Tre livelli di sicurezza</h3>
+        <ol class="livelli">
+          <li><b>Livello 1</b> Nome utente e password.</li><li><b>Livello 2</b> In più un codice temporaneo o una conferma nell'app.</li><li><b>Livello 3</b> In più altre protezioni del gestore, per esempio una smart card.</li>
+        </ol>
+      </div>
+      <div class="largo">
+        <p><b>Lo sapevi?</b> Se a un sito serve solo la tua età, può chiedere a SPID soltanto la data di nascita. Niente nome, niente indirizzo.</p>
+        <p class="fonte">Fonti: <a href="https://www.spid.gov.it/cos-e-spid/come-attivare-spid/">SPID, come attivarlo</a>, <a href="https://www.agid.gov.it/it/domande-frequenti/spid">AgID, i livelli di sicurezza</a>, <a href="https://www.agid.gov.it/sites/agid/files/2024-06/linee_guida_operative_fruizione_spid_minori_0.pdf">linee guida AgID per i minori</a>.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="popup popup-cie" id="popup-cie" aria-labelledby="t-popup-cie">
+    <button class="chiudi" type="button">Chiudi</button>
+    <h2 id="t-popup-cie">CIE</h2>
+    <p class="grande">La carta d'identità che hai nel portafoglio. Il chip la fa funzionare anche online.</p>
+    <div class="popup-corpo">
+      <div>
+        <h3>Come entri in un sito</h3>
+        <ol class="entrata">
+          <li><span>Scegli «Entra con CIE».</span></li><li><span>Usa le credenziali, oppure appoggia la carta al telefono e metti il PIN.</span></li><li><span>Guarda quali dati chiede il sito. Se confermi, sei dentro.</span></li>
+        </ol>
+      </div>
+      <div>
+        <h3>Cosa serve per averla</h3>
+        <p>Si chiede in Comune, con una fototessera. Per usarla online ai livelli 1 e 2 vanno prima attivate le credenziali.</p>
+      </div>
+      <div class="evidenza"><h3>A 15-16 anni</h3><p>È già il tuo documento. Online, per ora, apre solo i servizi delle scuole: le altre funzioni per i minorenni sono allo studio.</p></div>
+      <div class="largo">
+        <h3>Tre livelli di sicurezza</h3>
+        <ol class="livelli">
+          <li><b>Livello 1</b> Nome utente e password.</li><li><b>Livello 2</b> In più l'app CieID o un codice via SMS.</li><li><b>Livello 3</b> La carta letta dal telefono con l'NFC, o da un lettore, e il PIN.</li>
+        </ol>
+      </div>
+      <div class="largo">
+        <p><b>Lo sapevi?</b> Il PIN arriva in due metà: una sulla ricevuta della richiesta, l'altra nella busta con la carta. Conservale tutte e due.</p>
+        <p class="fonte">Fonti: <a href="https://www.cartaidentita.interno.gov.it/assistenza/">Ministero dell'Interno, assistenza CIE</a>, <a href="https://www.cartaidentita.interno.gov.it/info-utili/entra-con-cie-3/">CIE, livello 3</a>, <a href="https://www.cartaidentita.interno.gov.it/info-utili/codici-di-sicurezza-pin-e-puk/">CIE, i codici PIN e PUK</a>.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- interfaccia.js: sfondo, porte, pop-up, bilance e quiz (codice leggibile in src/interfaccia).
+       avvio.js: le scene 3D, solo dove c'è una scheda grafica (codice leggibile in src/scena-3d). -->
+  <script defer src="js/interfaccia.js"></script>
+  <script defer src="js/avvio.js"></script>
+</body>
+</html>
