@@ -66,9 +66,9 @@ jobs:
       # Controllo 5: nessuna immagine sopra i 500 KB (find conta in blocchi da 1024 byte).
       - name: 5 Peso delle immagini
         run: |
-          grandi=$(find site -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.webp" \) -size +40k)
+          grandi=$(find site -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.webp" \) -size +500k)
           if [ -n "$grandi" ]; then
-            echo "Immagini sopra i 40 KB:"
+            echo "Immagini sopra i 500 KB:"
             echo "$grandi"
             exit 1
           fi
